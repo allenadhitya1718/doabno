@@ -17,7 +17,7 @@ window.APP_I18N = {
 
     'home.popular': 'Popular right now',
     'search.recent': 'Recent searches', 'search.none': 'No products match “{q}”.', 'search.try': 'Try a brand, product or store name.',
-    'list.sort': 'Sort', 'list.filter': 'Filter', 'list.empty': 'No products match these filters.', 'list.all': 'All',
+    'list.sort': 'Sort', 'list.filter': 'Filter', 'list.empty': 'No products match these filters.', 'cat.soonTitle': 'Coming soon', 'cat.soon': 'We are adding stores for {c}. Prices will appear here soon.', 'list.all': 'All',
     'sort.title': 'Sort by', 'sort.p.popular': 'Most popular', 'sort.p.low': 'Lowest price', 'sort.p.high': 'Highest price',
     'sort.p.drop': 'Biggest price drop', 'sort.p.rating': 'Highest rated',
     'filter.title': 'Filter', 'filter.show': 'Show {n}', 'filter.reset': 'Reset',
@@ -44,7 +44,7 @@ window.APP_I18N = {
     'consent.email': 'Email address', 'consent.label': 'I agree that DOABNO may email me price-drop alerts, product updates and marketing offers. I can unsubscribe at any time.',
     'consent.more': 'Privacy policy', 'consent.need': 'Please enter a valid email and tick the box to receive email alerts.', 'auth.signin': 'Sign in', 'auth.signup': 'Create account', 'auth.name': 'Full name', 'auth.password': 'Password', 'auth.pw8': '8+ characters', 'auth.agree': 'I agree to the', 'auth.terms': 'Terms of use', 'auth.marketing': 'Yes, email me deals, coupons and product updates. I can unsubscribe at any time. (optional)', 'auth.newHere': 'New to DOABNO? Create an account', 'auth.haveAccount': 'Already have an account? Sign in', 'auth.soon': 'Apple and Google sign-in are coming soon. Please use email for now.', 'auth.needSignIn': 'Sign in to create price alerts.', 'auth.errInput': 'Enter a valid email and your password.', 'auth.errName': 'Enter your name and agree to the terms.', 'auth.errWeak': 'Choose a stronger password (at least 8 characters).', 'auth.errAuth': 'Wrong email or password.', 'auth.errConfirm': 'Please confirm your email first. Check your inbox for our message.', 'auth.errExists': 'This email already has an account. Try signing in.', 'auth.errRate': 'Too many attempts. Please wait a few minutes and try again.', 'auth.errNet': 'Could not reach DOABNO. Check your connection and try again.', 'auth.errGeneric': 'Something went wrong. Please try again.', 'auth.checkMail': 'Almost done: we sent a confirmation link to {e}. Open it, then sign in.', 'auth.welcome': 'Welcome to DOABNO', 'auth.signedIn': 'Signed in', 'auth.signedOut': 'Signed out', 'auth.syncErr': 'Could not save your changes online. Check your connection.', 'auth.confirmed': 'Email confirmed. You are signed in.', 'auth.errLink': 'This link has expired or was already used. Try signing in.', 'acct.signout': 'Sign out', 'acct.delete': 'Delete my account', 'acct.confirmDelete': 'Delete your account and all saved favorites and alerts? This cannot be undone.', 'acct.deleted': 'Your account was deleted.',
     'welcome.sub': 'See every offer side by side and buy at the best price.',
-    'welcome.country': 'Choose your country', 'country.soon': 'Coming soon', 'welcome.language': 'Language', 'welcome.start': 'Get started',
+    'welcome.country': 'Choose your country', 'country.soon': 'Coming soon', 'mkt.empty.t': 'Stores {m} are on the way', 'mkt.empty.d': 'We are connecting stores here now. Until then, you can compare prices in Saudi Arabia.', 'mkt.empty.go': 'Show Saudi Arabia', 'welcome.language': 'Language', 'welcome.start': 'Get started',
     'toast.demo': 'This page isn’t part of the prototype yet.'
   },
   ar: {
@@ -64,7 +64,7 @@ window.APP_I18N = {
 
     'home.popular': 'الأكثر رواجًا الآن',
     'search.recent': 'عمليات البحث الأخيرة', 'search.none': 'لا توجد منتجات تطابق «{q}».', 'search.try': 'جرّب اسم علامة تجارية أو منتج أو متجر.',
-    'list.sort': 'ترتيب', 'list.filter': 'تصفية', 'list.empty': 'لا توجد منتجات تطابق هذه التصفية.', 'list.all': 'الكل',
+    'list.sort': 'ترتيب', 'list.filter': 'تصفية', 'list.empty': 'لا توجد منتجات تطابق هذه التصفية.', 'cat.soonTitle': 'قريبًا', 'cat.soon': 'نضيف الآن متاجر {c}. ستظهر الأسعار هنا قريبًا.', 'list.all': 'الكل',
     'sort.title': 'ترتيب حسب', 'sort.p.popular': 'الأكثر رواجًا', 'sort.p.low': 'الأقل سعرًا', 'sort.p.high': 'الأعلى سعرًا',
     'sort.p.drop': 'أكبر انخفاض في السعر', 'sort.p.rating': 'الأعلى تقييمًا',
     'filter.title': 'التصفية', 'filter.show': 'عرض {n}', 'filter.reset': 'إعادة الضبط',
@@ -91,7 +91,7 @@ window.APP_I18N = {
     'consent.email': 'البريد الإلكتروني', 'consent.label': 'أوافق على أن يرسل لي دوابنو تنبيهات انخفاض الأسعار وتحديثات المنتجات والعروض التسويقية عبر البريد الإلكتروني. يمكنني إلغاء الاشتراك في أي وقت.',
     'consent.more': 'سياسة الخصوصية', 'consent.need': 'يرجى إدخال بريد إلكتروني صحيح ووضع علامة الموافقة لتلقي التنبيهات عبر البريد.', 'auth.signin': 'تسجيل الدخول', 'auth.signup': 'إنشاء حساب', 'auth.name': 'الاسم الكامل', 'auth.password': 'كلمة المرور', 'auth.pw8': '8 أحرف على الأقل', 'auth.agree': 'أوافق على', 'auth.terms': 'شروط الاستخدام', 'auth.marketing': 'نعم، أرسلوا لي العروض والكوبونات وتحديثات المنتجات عبر البريد. يمكنني إلغاء الاشتراك في أي وقت. (اختياري)', 'auth.newHere': 'جديد في دوابنو؟ أنشئ حسابًا', 'auth.haveAccount': 'لديك حساب؟ سجّل الدخول', 'auth.soon': 'تسجيل الدخول عبر آبل وجوجل قريبًا. استخدم البريد الإلكتروني حاليًا.', 'auth.needSignIn': 'سجّل الدخول لإنشاء تنبيهات الأسعار.', 'auth.errInput': 'أدخل بريدًا إلكترونيًا صحيحًا وكلمة المرور.', 'auth.errName': 'أدخل اسمك ووافق على الشروط.', 'auth.errWeak': 'اختر كلمة مرور أقوى (8 أحرف على الأقل).', 'auth.errAuth': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', 'auth.errConfirm': 'يرجى تأكيد بريدك الإلكتروني أولًا. تحقق من صندوق الوارد.', 'auth.errExists': 'هذا البريد لديه حساب بالفعل. جرّب تسجيل الدخول.', 'auth.errRate': 'محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.', 'auth.errNet': 'تعذّر الاتصال بدوابنو. تحقق من الاتصال وحاول مجددًا.', 'auth.errGeneric': 'حدث خطأ ما. حاول مرة أخرى.', 'auth.checkMail': 'أوشكنا على الانتهاء: أرسلنا رابط تأكيد إلى {e}. افتحه ثم سجّل الدخول.', 'auth.welcome': 'مرحبًا بك في دوابنو', 'auth.signedIn': 'تم تسجيل الدخول', 'auth.signedOut': 'تم تسجيل الخروج', 'auth.syncErr': 'تعذّر حفظ التغييرات عبر الإنترنت. تحقق من الاتصال.', 'auth.confirmed': 'تم تأكيد بريدك الإلكتروني. تم تسجيل دخولك.', 'auth.errLink': 'انتهت صلاحية هذا الرابط أو سبق استخدامه. جرّب تسجيل الدخول.', 'acct.signout': 'تسجيل الخروج', 'acct.delete': 'حذف حسابي', 'acct.confirmDelete': 'حذف حسابك وجميع المفضلة والتنبيهات المحفوظة؟ لا يمكن التراجع عن ذلك.', 'acct.deleted': 'تم حذف حسابك.',
     'welcome.sub': 'اطّلع على جميع العروض جنبًا إلى جنب واشترِ بأفضل سعر.',
-    'welcome.country': 'اختر دولتك', 'country.soon': 'قريبًا', 'welcome.language': 'اللغة', 'welcome.start': 'ابدأ الآن',
+    'welcome.country': 'اختر دولتك', 'country.soon': 'قريبًا', 'mkt.empty.t': 'المتاجر {m} قادمة قريبًا', 'mkt.empty.d': 'نعمل الآن على ربط المتاجر هنا. حتى ذلك الحين يمكنك مقارنة الأسعار في السعودية.', 'mkt.empty.go': 'عرض السعودية', 'welcome.language': 'اللغة', 'welcome.start': 'ابدأ الآن',
     'toast.demo': 'هذه الصفحة غير متاحة في النموذج الأولي بعد.'
   }
 };

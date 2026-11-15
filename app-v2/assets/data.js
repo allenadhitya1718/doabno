@@ -3,7 +3,7 @@
  * from the product API (merchant feeds + affiliate networks). */
 (function () {
   // Exchange rates per 1 USD (demo values; production pulls a daily rate feed).
-  const RATES = { USD: 1, SAR: 3.75, AED: 3.6725, GBP: 0.79 };
+  const RATES = { USD: 1, SAR: 3.75, AED: 3.6725, GBP: 0.79, KWD: 0.3075, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };
   // Demo store prices are generated with these fixed rates; editing RATES in the admin only changes conversions.
   const BASE_RATES = Object.assign({}, RATES);
 
@@ -11,14 +11,23 @@
     SAR: { en: 'SAR', ar: 'ر.س', decimals: 2 },
     AED: { en: 'AED', ar: 'د.إ', decimals: 2 },
     USD: { en: '$', ar: '$', decimals: 2 },
-    GBP: { en: '£', ar: '£', decimals: 2 }
+    GBP: { en: '£', ar: '£', decimals: 2 },
+    KWD: { en: 'KWD', ar: 'د.ك', decimals: 3 },
+    QAR: { en: 'QAR', ar: 'ر.ق', decimals: 2 },
+    BHD: { en: 'BHD', ar: 'د.ب', decimals: 3 },
+    OMR: { en: 'OMR', ar: 'ر.ع', decimals: 3 }
   };
 
   const MARKETS = {
     sa: { currency: 'SAR', priceFactor: 1.02 },
     ae: { currency: 'AED', priceFactor: 1.0 },
     us: { currency: 'USD', priceFactor: 1.0 },
-    uk: { currency: 'GBP', priceFactor: 1.05 }
+    uk: { currency: 'GBP', priceFactor: 1.05 },
+    // Gulf markets added 2026-11-16: selectable, stores are added as they are connected.
+    kw: { currency: 'KWD', priceFactor: 1.0 },
+    qa: { currency: 'QAR', priceFactor: 1.0 },
+    bh: { currency: 'BHD', priceFactor: 1.0 },
+    om: { currency: 'OMR', priceFactor: 1.0 }
   };
 
   // Demo photos are hotlinked from Unsplash (free license). Merchant feeds replace them in production.
@@ -78,6 +87,15 @@
         { id: 'vacuums', en: 'Vacuum cleaners', ar: 'المكانس الكهربائية' },
         { id: 'coffee', en: 'Coffee machines', ar: 'آلات القهوة' },
         { id: 'kitchen', en: 'Kitchen appliances', ar: 'أجهزة المطبخ' }
+      ] },
+    { id: 'pets', en: 'Pets', ar: 'الحيوانات الأليفة', tint: '#EEF0FB',
+      icon: 'M8 7a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16 7a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM5 12a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM19 12a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM12 11c-3 0-5 3.5-5 6 0 2 1.5 3 3 3 1 0 1.3-.5 2-.5s1 .5 2 .5c1.5 0 3-1 3-3 0-2.5-2-6-5-6z',
+      intro: { en: 'Compare prices on pet food, grooming and accessories for cats, dogs and other pets from pet stores.',
+        ar: 'قارن أسعار طعام الحيوانات الأليفة ومستلزمات العناية والإكسسوارات للقطط والكلاب وغيرها من متاجر الحيوانات الأليفة.' },
+      subs: [
+        { id: 'pet-food', en: 'Pet food', ar: 'طعام الحيوانات' },
+        { id: 'pet-care', en: 'Grooming & care', ar: 'العناية والنظافة' },
+        { id: 'pet-accessories', en: 'Accessories & toys', ar: 'الإكسسوارات والألعاب' }
       ] }
   ];
 
@@ -326,6 +344,7 @@
   const ACTIVE_STORES = {};
   const VISIBLE_PRODUCTS = [];
   function refresh() {
+    Object.keys(MARKETS).forEach(m => { if (!STORES[m]) STORES[m] = []; });   // a market with no stores yet
     Object.keys(STORES).forEach(m => {
       ACTIVE_STORES[m] = ACTIVE_STORES[m] || [];
       ACTIVE_STORES[m].length = 0;

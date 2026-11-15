@@ -127,7 +127,8 @@
   };
   const MK = {
     sa: { code: 'SA', en: 'Saudi Arabia', ar: 'السعودية' }, ae: { code: 'AE', en: 'United Arab Emirates', ar: 'الإمارات' },
-    us: { code: 'US', en: 'United States', ar: 'الولايات المتحدة' }, uk: { code: 'UK', en: 'United Kingdom', ar: 'المملكة المتحدة' }
+    us: { code: 'US', en: 'United States', ar: 'الولايات المتحدة' }, uk: { code: 'UK', en: 'United Kingdom', ar: 'المملكة المتحدة' },
+    kw: { code: 'KW', en: 'Kuwait', ar: 'الكويت' }, qa: { code: 'QA', en: 'Qatar', ar: 'قطر' }, bh: { code: 'BH', en: 'Bahrain', ar: 'البحرين' }, om: { code: 'OM', en: 'Oman', ar: 'عُمان' }
   };
   const SOON = [{ code: 'QA', en: 'Qatar', ar: 'قطر' }, { code: 'KW', en: 'Kuwait', ar: 'الكويت' }, { code: 'BH', en: 'Bahrain', ar: 'البحرين' }, { code: 'OM', en: 'Oman', ar: 'عُمان' }];
   // Settings the admin saved for the public site (D.SITE, from get_catalog); {} when there is no database or nothing saved. Every use has a built-in fallback.
@@ -458,8 +459,8 @@
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     $$('[data-i18n-label]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
     $('#langBtn').textContent = t('lang');
-    $('#marketSelect').innerHTML = Object.keys(MK).map(k => '<option value="' + k + '"' + (k === market ? ' selected' : '') + '>' + esc(nm(MK[k])) + '</option>').join('') +
-      SOON.map(s => '<option disabled>' + esc(nm(s)) + ' (' + t('soon') + ')</option>').join('');
+    $('#marketSelect').innerHTML = Object.keys(MK).filter(k => D.MARKETS[k]).map(k => '<option value="' + k + '"' + (k === market ? ' selected' : '') + '>' + esc(nm(MK[k])) + '</option>').join('') +
+      SOON.filter(s => !D.MARKETS[s.code.toLowerCase()]).map(s => '<option disabled>' + esc(nm(s)) + ' (' + t('soon') + ')</option>').join('');
     $('#currencySelect').innerHTML = Object.keys(D.CURRENCIES).map(k => '<option value="' + k + '"' + (k === cur() ? ' selected' : '') + '>' + k + '</option>').join('');
     refreshAccountBtn(); buildFooter();
     updateCounts();
