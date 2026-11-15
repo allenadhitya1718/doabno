@@ -583,19 +583,21 @@
     const recent = state.recent.map(productById).filter(p => p && offersOf(p).length).slice(0, 10);
     const popular = listed().sort(byPopularity).slice(0, 5);
     const sc = showcase();
+    const noStores = !(D.STORES[state.market] || []).length;   // a new market whose stores are not connected yet
     return {
       tab: '', bar: appBar({ logo: true, actions: bellBtn() }), after: sc.ok ? runShowcase : null,
       html: '<div class="search-row"><a class="search-field" href="#/search">' + icon(ICONS.search, 20) + '<span>' + t('search.ph') + '</span></a>' +
         '<button type="button" class="scan-btn" data-sheet="scan" aria-label="' + t('scan.btn') + '">' + icon(ICONS.scan, 24) + '</button></div>' +
-        '<div class="intro"><h2>' + (siteLang('hero', 'hero') ? esc(siteLang('hero', 'hero')) : t('hero.title', { n: tp('n.trustedStores', D.STORES[state.market].length), m: t('market.in.' + state.market) })) + '</h2>' +
-        '<button type="button" class="market-chip" data-sheet="country">' + icon(ICONS.globe, 16) + t('market.' + state.market) + ' · ' + state.currency + icon(ICONS.chevron, 14, 'flip') + '</button></div>' + sc.html +
+        '<div class="intro"><h2>' + (noStores ? t('mkt.empty.t', { m: t('market.in.' + state.market) }) : siteLang('hero', 'hero') ? esc(siteLang('hero', 'hero')) : t('hero.title', { n: tp('n.trustedStores', D.STORES[state.market].length), m: t('market.in.' + state.market) })) + '</h2>' +
+        '<button type="button" class="market-chip" data-sheet="country">' + icon(ICONS.globe, 16) + t('market.' + state.market) + ' · ' + state.currency + icon(ICONS.chevron, 14, 'flip') + '</button></div>' +
+        (noStores ? '<div class="mkt-empty"><p>' + t('mkt.empty.d') + '</p><button type="button" class="btn btn-secondary" data-market="sa">' + t('mkt.empty.go') + '</button></div>' : '') + sc.html +
         '<section class="trend"><p class="trend-label">' + t('home.trending') + '</p><div class="hscroll">' + D.POPULAR.slice(0, 8).map(q => '<a class="chip" href="#/search?q=' + encodeURIComponent(q) + '">' + esc(q) + '</a>').join('') + '</div></section>' +
         '<section class="section tight">' + sectionHead(t('home.cats'), '#/categories') + '<div class="hscroll fade-x">' + D.CATEGORIES.map(c =>
           '<a class="cat-chip" href="#/c/' + c.id + '"><span class="ic">' + icon(c.icon, 24) + '</span>' + L(c) + '</a>').join('') + '</div></section>' +
         (ui.error ? '<section class="section">' + errorState() + '</section>' : (
           (recent.length ? '<section class="section">' + sectionHead(t('recent.title')) + '<div class="hscroll">' + recent.map(miniCard).join('') + '</div></section>' : '') +
           (deals.length ? '<section class="section">' + sectionHead(t('home.drops'), '#/deals') + '<div class="hscroll">' + deals.map(dealCard).join('') + '</div></section>' : '') +
-          '<section class="section">' + sectionHead(t('home.popular')) + plist(popular.map(productRow)) + '</section>'))
+          (popular.length ? '<section class="section">' + sectionHead(t('home.popular')) + plist(popular.map(productRow)) + '</section>' : '')))
     };
   }
 
@@ -655,7 +657,7 @@
         '<div class="listbar"><span class="count">' + tp('n.products', list.length) + '</span>' +
         '<button type="button" class="tool-btn" data-sheet="filter">' + icon(ICONS.filter, 16) + t('list.filter') + (active ? '<b class="n">' + num(active) + '</b>' : '') + '</button>' +
         '<button type="button" class="tool-btn" data-sheet="sort">' + icon(ICONS.sort, 16) + t('list.sort') + '</button></div>' +
-        (ui.error ? errorState() : list.length ? plist(list.map(productRow)) : emptyState('filter', t('list.emptyTitle'), t('list.empty')))
+        (ui.error ? errorState() : list.length ? plist(list.map(productRow)) : !ui.listBase.length ? emptyState('tag', t('cat.soonTitle'), t('cat.soon', { c: L(sub || c) })) : emptyState('filter', t('list.emptyTitle'), t('list.empty')))
     };
   }
 

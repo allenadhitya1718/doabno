@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقترحات الربط - دعبنو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2942;
+    --orange: #FF7900;
+    --ink: #1c2733;
+    --muted: #5b6875;
+    --line: #d9dee4;
+    --soft: #f4f6f8;
+    --green: #1f7a4d;
+    --green-bg: #e3f4ea;
+    --orange-bg: #fff0e3;
+    --navy-bg: #e6ebf1;
+    --blue: #1d5fa8;
+    --blue-bg: #e5effa;
+  }
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
+    font-size: 10pt; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .doc { max-width: 190mm; margin: 0 auto; padding: 0 16px; }
+  section.lang { padding-top: 4mm; }
+  section.lang[dir="ltr"] { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; break-before: page; page-break-before: always; }
+
+  .cover { border-top: 6px solid var(--navy); padding-top: 6mm; margin-bottom: 5mm; }
+  .brand { font-weight: 700; font-size: 13pt; letter-spacing: .08em; color: var(--navy); }
+  .brand span { color: var(--orange); }
+  h1 { font-size: 19pt; line-height: 1.3; color: var(--navy); margin: 2mm 0 1mm; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .intro { background: var(--soft); border-inline-start: 4px solid var(--orange); padding: 3mm 4mm; margin: 4mm 0; border-radius: 2px; }
+  .intro p { margin: 0 0 1.5mm; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro ul { margin: 1mm 0 0; padding-inline-start: 5mm; }
+
+  h2 { font-size: 13pt; color: var(--navy); margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 2px solid var(--orange); break-after: avoid; page-break-after: avoid; }
+  h2 small { font-weight: 500; color: var(--muted); font-size: 9pt; margin-inline-start: 2mm; }
+  .market { break-inside: avoid; page-break-inside: avoid; }
+  .market.long { break-inside: auto; page-break-inside: auto; }
+  .note { color: var(--muted); font-size: 8.8pt; margin: 1.5mm 0 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+  thead { display: table-header-group; }
+  th { background: var(--navy); color: #fff; font-weight: 600; text-align: start; padding: 1.6mm 2mm; }
+  td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; text-align: start; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #fafbfc; }
+  td.store { font-weight: 600; color: var(--navy); }
+  col.c-store { width: 20%; } col.c-sells { width: 17%; } col.c-how { width: 33%; } col.c-comm { width: 12%; } col.c-status { width: 18%; }
+
+  .pill { display: inline-block; padding: .2mm 2mm; border-radius: 10px; font-size: 8.3pt; font-weight: 600; white-space: nowrap; }
+  .live { background: var(--green-bg); color: var(--green); }
+  .apply { background: var(--orange-bg); color: #b35400; }
+  .agree { background: var(--navy-bg); color: var(--navy); }
+  .add { background: var(--blue-bg); color: var(--blue); }
+  .yes { color: var(--green); font-weight: 600; }
+  .no { color: var(--muted); }
+  .tbc { color: #b35400; font-weight: 600; }
+
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 5mm; margin: 3mm 0 0; font-size: 8.8pt; }
+  .legend div { display: flex; gap: 2mm; align-items: baseline; }
+
+  ol.order { margin: 1mm 0 0; padding-inline-start: 6mm; }
+  ol.order li { margin-bottom: 1.6mm; }
+  .ask { margin-top: 5mm; background: var(--navy); color: #fff; padding: 3.5mm 4.5mm; border-radius: 3px; break-inside: avoid; page-break-inside: avoid; }
+  .ask b { color: var(--orange); }
+  .foot { margin-top: 4mm; font-size: 8.3pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; }
+
+  @media screen {
+    body { background: #e9edf1; }
+    .doc { background: #fff; padding: 10mm 12mm; margin: 8mm auto; box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+    section.lang[dir="ltr"] { margin-top: 12mm; border-top: 1px dashed var(--line); padding-top: 10mm; }
+  }
+  @media screen and (max-width: 700px) {
+    .doc { padding: 16px; margin: 0; }
+    table { font-size: 8pt; }
+    .legend { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ===================== ARABIC ===================== -->
+<section class="lang" dir="rtl" lang="ar">
+  <div class="cover">
+    <div class="brand">DOAB<span>NO</span></div>
+    <h1>مقترحات الربط لكل دولة<br><span style="font-size:13pt;color:var(--muted);font-weight:500">Integration suggestions by country</span></h1>
+    <div class="meta"><b>إلى:</b> الأستاذ فهد الخلف، شركة JEC &nbsp;·&nbsp; <b>التاريخ:</b> 16 نوفمبر 2026</div>
+  </div>
+
+  <div class="intro">
+    <p>يوضح هذا المستند المتاجر المقترحة لكل دولة، وطريقة ربط كل متجر بدعبنو، وهل يحقق عمولة.</p>
+    <p><b>نعتمد فقط شبكات العمولة الواردة في وثيقة المتطلبات:</b> برنامج شركاء أمازون (السعودية، الولايات المتحدة، المملكة المتحدة، ومعها أمازون الإمارات من نفس العائلة)، وشبكة Awin (وتشمل ShareASale بعد اندماجهما في 2025)، وشبكة CJ، وبرنامج نون للتسويق بالعمولة (تم الانضمام إليه).</p>
+    <p>المتجر غير الموجود على هذه الشبكات نربطه بإحدى طريقتين:</p>
+    <ul>
+      <li><b>قارئ صفحات المتجر:</b> يقرأ الأسعار يومياً من صفحات المنتجات العامة، فقط حيث يسمح موقع المتجر بذلك. يعطي الأسعار بدون عمولة. يعمل الآن مع إكسترا والنهدي وساكو في السعودية.</li>
+      <li><b>اتفاقية مباشرة مع المتجر:</b> ملف أسعار أو رابط عمولة يتفق عليه مع المتجر نفسه.</li>
+    </ul>
+  </div>
+
+  <div class="legend">
+    <div><span class="pill live">يعمل الآن</span> مربوط ويظهر في الموقع</div>
+    <div><span class="pill apply">جاهز للتقديم</span> نقدم على البرنامج فور الموافقة</div>
+    <div><span class="pill add">جاهز للإضافة</span> يمكن إضافته بقارئ الصفحات</div>
+    <div><span class="pill agree">يحتاج اتفاقية</span> يتطلب تواصلاً مع المتجر</div>
+    <div><span class="tbc">قيد التأكيد</span> لم نجد مصدراً مؤكداً بعد</div>
+  </div>
+
+  <div class="market">
+    <h2>المملكة العربية السعودية <small>متاحة الآن</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">نون</td><td>كل الفئات</td><td>برنامج نون للتسويق بالعمولة</td><td class="yes">نعم</td><td><span class="pill live">يعمل الآن</span></td></tr>
+        <tr><td class="store">إكسترا</td><td>إلكترونيات وأجهزة</td><td>قارئ صفحات المتجر</td><td class="no">لا</td><td><span class="pill live">يعمل الآن</span></td></tr>
+        <tr><td class="store">النهدي</td><td>صيدلية وتجميل</td><td>قارئ صفحات المتجر</td><td class="no">لا</td><td><span class="pill live">يعمل الآن</span></td></tr>
+        <tr><td class="store">ساكو</td><td>منزل وعدد</td><td>قارئ صفحات المتجر</td><td class="no">لا</td><td><span class="pill live">يعمل الآن</span></td></tr>
+        <tr><td class="store">أمازون السعودية</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">جرير</td><td>إلكترونيات وكتب</td><td>اتفاقية مباشرة (موقع جرير لا يسمح بقراءة الصفحات)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">شرف DG، إكسايت، كارفور، فيرجن</td><td>إلكترونيات، بقالة</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، ممزورلد، سيفورا</td><td>أزياء، أطفال، تجميل</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="market">
+    <h2>الإمارات العربية المتحدة</h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">نون الإمارات</td><td>كل الفئات</td><td>برنامج نون للتسويق بالعمولة (نفس الحساب، يغطي الإمارات)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">أمازون الإمارات</td><td>كل الفئات</td><td>برنامج شركاء أمازون (حساب منفصل عن السعودية)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">شرف DG، جمبو</td><td>إلكترونيات</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">كارفور</td><td>بقالة ومنزل</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس، ممزورلد، فيرست كراي</td><td>أزياء، تجميل، أطفال</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="market">
+    <h2>الكويت <small>قريباً</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">أمازون الإمارات (شحن للكويت)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">نون (يوصل للكويت منذ 2025)</td><td>كل الفئات</td><td>برنامج نون (نسأل نون عن عمولة طلبات الكويت)</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">إكسايت، بيست اليوسفي، يوريكا، بلينك</td><td>إلكترونيات</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">جرير، لولو، أورشوبي</td><td>إلكترونيات، كتب، بقالة</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس</td><td>أزياء وتجميل</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">كارفور أغلق فروعه في الكويت (سبتمبر 2025) فلا ندرجه.</p>
+  </div>
+
+  <div class="market">
+    <h2>قطر <small>قريباً</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">أمازون الإمارات (شحن لقطر)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">نون (يوصل لقطر منذ 2025)</td><td>كل الفئات</td><td>برنامج نون (نسأل عن عمولة طلبات قطر)</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">جمبو قطر، جرير، فيرجن</td><td>إلكترونيات وكتب</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">إلكترونيات، فناك، ألف ستورز، لولو</td><td>إلكترونيات، بقالة</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا</td><td>أزياء وتجميل</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">قطر فيها أقل عدد من متاجر الإلكترونيات الجاهزة للربط بين الدول الثماني. وضع كارفور في قطر قيد التأكيد.</p>
+  </div>
+
+  <div class="market">
+    <h2>البحرين <small>قريباً</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">أمازون الإمارات (شحن للبحرين)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">نون</td><td>كل الفئات</td><td>التوصيل للبحرين غير مؤكد</td><td class="tbc">قيد التأكيد</td><td><span class="tbc">قيد التأكيد</span></td></tr>
+        <tr><td class="store">شرف DG البحرين، جرير، لولو، فيرجن، أشرفز</td><td>إلكترونيات، بقالة</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس، أورشوبي</td><td>أزياء، تجميل، منزل</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">كارفور أغلق في البحرين (سبتمبر 2025) فلا ندرجه.</p>
+  </div>
+
+  <div class="market">
+    <h2>عُمان <small>قريباً</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">أمازون الإمارات (شحن لعُمان)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">نون (يوصل لعُمان منذ 2025)</td><td>كل الفئات</td><td>برنامج نون (نسأل عن عمولة طلبات عُمان)</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">لولو، شرف DG عُمان</td><td>بقالة وإلكترونيات</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أورشوبي، نمشي، أُناس، سنتربوينت/ماكس، سيفورا</td><td>منزل، أزياء، تجميل</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">التسوق الإلكتروني في عُمان أغلبه بقالة، لذا نتوقع حجماً أقل في الإلكترونيات. كارفور أغلق في عُمان (يناير 2025).</p>
+  </div>
+
+  <div class="market">
+    <h2>الولايات المتحدة الأمريكية</h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">أمازون أمريكا</td><td>كل الفئات</td><td>برنامج شركاء أمازون (أمريكا)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">بست باي، وولمارت، تارجت، هوم ديبوت، ألتا</td><td>إلكترونيات، كل الفئات، منزل، تجميل</td><td>نتحقق من وجودها على CJ أو Awin (قيد التأكيد)، وإلا اتفاقية مباشرة أو قارئ الصفحات</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">ميسيز، نوردستروم، سيفورا أمريكا، B&amp;H</td><td>أزياء، تجميل، إلكترونيات</td><td>نتحقق من وجودها على CJ أو Awin (قيد التأكيد)، وإلا اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">بحثنا وجد أغلب المتاجر الأمريكية الكبرى على شبكات أخرى غير المعتمدة لدينا، لذلك أمازون هو الخيار المؤكد حالياً في أمريكا.</p>
+  </div>
+
+  <div class="market">
+    <h2>المملكة المتحدة</h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">أمازون بريطانيا</td><td>كل الفئات</td><td>برنامج شركاء أمازون (بريطانيا)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">Currys</td><td>إلكترونيات</td><td>Awin، مع ملف منتجات وأسعار</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">Very</td><td>كل الفئات</td><td>Awin، مع ملف منتجات وأسعار</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">AO</td><td>أجهزة منزلية</td><td>Awin</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">Boots</td><td>صيدلية وتجميل</td><td>Awin</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">Lookfantastic</td><td>تجميل</td><td>Awin</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">Argos</td><td>كل الفئات</td><td>CJ، مع ملف منتجات</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">John Lewis، ASOS، JD Sports</td><td>كل الفئات، أزياء</td><td>ليست على Awin/CJ حالياً (قيد التأكيد)، اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">بريطانيا هي أفضل سوق للبدء عبر Awin، لأن عدة متاجر تعطي ملفات منتجات وأسعار جاهزة عبر شبكة واحدة. كل متجر على Awin أو CJ يوافق على طلبنا بشكل منفصل.</p>
+  </div>
+
+  <div class="market">
+    <h2>فئة جديدة: الحيوانات الأليفة <small>السعودية والإمارات</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
+      <thead><tr><th>المتجر</th><th>الدولة</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td class="store">نون (قسم الحيوانات الأليفة)</td><td>السعودية، الإمارات</td><td>برنامج نون للتسويق بالعمولة</td><td class="yes">نعم</td><td><span class="pill live">يعمل الآن</span> (نضيف القسم)</td></tr>
+        <tr><td class="store">أمازون (قسم الحيوانات الأليفة)</td><td>السعودية، الإمارات</td><td>برنامج شركاء أمازون</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
+        <tr><td class="store">النهدي (قسم الحيوانات الأليفة)</td><td>السعودية</td><td>قارئ صفحات المتجر (النهدي مربوط حالياً)</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
+        <tr><td class="store">Petzone بت زون</td><td>السعودية، الإمارات (والكويت)</td><td>قارئ صفحات المتجر، يسمح موقعهم بذلك. للعمولة: اتفاقية مباشرة</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
+        <tr><td class="store">Pet Arabia بت أرابيا</td><td>السعودية، الإمارات</td><td>قارئ صفحات المتجر، يسمح موقعهم بذلك. للعمولة: اتفاقية مباشرة</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
+        <tr><td class="store">Pet Corner بت كورنر</td><td>الإمارات</td><td>قارئ صفحات المتجر، يسمح موقعهم بقراءة صفحات المنتجات (عدا بعض الأدوية البيطرية)</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">لم نجد أياً من متاجر الحيوانات الأليفة المحلية على Awin أو CJ (قيد التأكيد). متاجر أخرى ظهرت في البحث ولم نتحقق منها بعد: Pet Show (السعودية)، PetSky و The Petshop (الإمارات).</p>
+  </div>
+
+  <h2>الترتيب المقترح</h2>
+  <ol class="order">
+    <li><b>التسجيل في برنامج شركاء أمازون</b> للسعودية ثم الإمارات، ثم أمريكا وبريطانيا. بعد 10 مبيعات خلال 30 يوماً تتيح أمازون بيانات المنتجات والأسعار مباشرة.</li>
+    <li><b>بريطانيا عبر Awin و CJ:</b> Currys و Very و AO و Boots و Lookfantastic على Awin، و Argos على CJ.</li>
+    <li><b>نون:</b> تفعيل الإمارات وقسم الحيوانات الأليفة، وسؤال نون عن العمولة على طلبات الكويت وقطر وعُمان. ونسأل أمازون نفس السؤال عن طلبات أمازون الإمارات من دول الخليج.</li>
+    <li><b>الحيوانات الأليفة:</b> إضافة بت زون وبت أرابيا وبت كورنر وقسم النهدي عبر قارئ الصفحات، مع أقسام أمازون ونون.</li>
+    <li><b>اتفاقيات مباشرة:</b> نبدأ بجرير (يغطي السعودية وأربع دول خليجية)، ثم شرف DG وإكسايت ولولو، ثم مجموعات الأزياء (نمشي، أُناس، سنتربوينت/ماكس).</li>
+    <li><b>دول الخليج الجديدة:</b> نطلقها بحالة "قريباً"، ونبدأ بالكويت ثم قطر والبحرين وعُمان.</li>
+  </ol>
+
+  <div class="ask"><b>ما نحتاجه منكم:</b> الموافقة على التسجيل باسم الشركة في برنامج شركاء أمازون (السعودية، الإمارات، أمريكا، بريطانيا) وشبكتي Awin و CJ، مع بيانات الشركة وبيانات استلام المدفوعات، واجتماع قصير لاختيار المتاجر التي نتواصل معها للاتفاقيات المباشرة (ونرحب بأي تعارف لديكم مع جرير أو غيرها).</div>
+
+  <p class="foot">مصدر المعلومات: بحث في الصفحات العامة للمتاجر والشبكات (نوفمبر 2026). قوائم الشبكات تتغير، ونؤكد كل متجر داخل الشبكة قبل الاعتماد عليه.</p>
+</section>
+
+
+
+</div>
+</body>
+</html>

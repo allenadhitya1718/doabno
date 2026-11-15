@@ -9,7 +9,7 @@ window.ADMIN_I18N = {
     'side.admin': 'Admin', 'side.nav': 'Admin sections', 'side.viewSite': 'View site',
     'side.demo': 'Demo data. Changes are saved in this browser and show on the site in this browser.',
     'top.menu': 'Menu', 'top.market': 'Market', 'top.signOut': 'Sign out',
-    'market.all': 'All markets', 'market.sa': 'Saudi Arabia', 'market.ae': 'UAE', 'market.us': 'United States', 'market.uk': 'United Kingdom',
+    'market.all': 'All markets', 'market.sa': 'Saudi Arabia', 'market.ae': 'UAE', 'market.us': 'United States', 'market.uk': 'United Kingdom', 'market.kw': 'Kuwait', 'market.qa': 'Qatar', 'market.bh': 'Bahrain', 'market.om': 'Oman',
     'lang.ar': 'Arabic', 'lang.en': 'English',
 
     'nav.g.overview': 'Overview', 'nav.g.catalog': 'Catalog', 'nav.g.partners': 'Stores', 'nav.g.admin': 'Administration',
@@ -207,7 +207,7 @@ window.ADMIN_I18N = {
     'side.admin': 'الإدارة', 'side.nav': 'أقسام الإدارة', 'side.viewSite': 'عرض الموقع',
     'side.demo': 'بيانات تجريبية. تُحفظ التغييرات في هذا المتصفح وتظهر على الموقع فيه.',
     'top.menu': 'القائمة', 'top.market': 'السوق', 'top.signOut': 'تسجيل الخروج',
-    'market.all': 'كل الأسواق', 'market.sa': 'السعودية', 'market.ae': 'الإمارات', 'market.us': 'أمريكا', 'market.uk': 'بريطانيا',
+    'market.all': 'كل الأسواق', 'market.sa': 'السعودية', 'market.ae': 'الإمارات', 'market.us': 'أمريكا', 'market.uk': 'بريطانيا', 'market.kw': 'الكويت', 'market.qa': 'قطر', 'market.bh': 'البحرين', 'market.om': 'عُمان',
     'lang.ar': 'العربية', 'lang.en': 'الإنجليزية',
 
     'nav.g.overview': 'نظرة عامة', 'nav.g.catalog': 'الكتالوج', 'nav.g.partners': 'المتاجر', 'nav.g.admin': 'الإدارة',
