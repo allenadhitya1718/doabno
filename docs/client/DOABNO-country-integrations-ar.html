@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مقترحات الربط - دعبنو</title>
+<title>حالة الربط - دعبنو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,9 +18,7 @@
     --green: #1f7a4d;
     --green-bg: #e3f4ea;
     --orange-bg: #fff0e3;
-    --navy-bg: #e6ebf1;
-    --blue: #1d5fa8;
-    --blue-bg: #e5effa;
+    --grey-bg: #eceff2;
   }
   @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
   * { box-sizing: border-box; }
@@ -45,38 +43,50 @@
   .intro p:last-child { margin-bottom: 0; }
   .intro ul { margin: 1mm 0 0; padding-inline-start: 5mm; }
 
+  .summary { border: 1.5px solid var(--navy); border-radius: 3px; padding: 3mm 4mm; margin: 4mm 0; break-inside: avoid; page-break-inside: avoid; }
+  .summary h3 { margin: 0 0 1.5mm; font-size: 11pt; color: var(--navy); }
+  .summary .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; }
+  .summary h4 { margin: 0 0 1mm; font-size: 9.5pt; }
+  .summary h4.ok { color: var(--green); }
+  .summary h4.not { color: #b35400; }
+  .summary ul { margin: 0; padding-inline-start: 5mm; font-size: 9pt; }
+  .summary li { margin-bottom: 1mm; }
+  .summary .bottom { margin: 2mm 0 0; font-weight: 600; font-size: 9.3pt; }
+
   h2 { font-size: 13pt; color: var(--navy); margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 2px solid var(--orange); break-after: avoid; page-break-after: avoid; }
   h2 small { font-weight: 500; color: var(--muted); font-size: 9pt; margin-inline-start: 2mm; }
   .market { break-inside: avoid; page-break-inside: avoid; }
-  .market.long { break-inside: auto; page-break-inside: auto; }
   .note { color: var(--muted); font-size: 8.8pt; margin: 1.5mm 0 0; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.7pt; }
   thead { display: table-header-group; }
   th { background: var(--navy); color: #fff; font-weight: 600; text-align: start; padding: 1.6mm 2mm; }
   td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; text-align: start; }
   tr { break-inside: avoid; page-break-inside: avoid; }
   tbody tr:nth-child(even) td { background: #fafbfc; }
   td.store { font-weight: 600; color: var(--navy); }
-  col.c-store { width: 20%; } col.c-sells { width: 17%; } col.c-how { width: 33%; } col.c-comm { width: 12%; } col.c-status { width: 18%; }
+  col.c-store { width: 19%; } col.c-sells { width: 13%; } col.c-status { width: 18%; } col.c-comm { width: 14%; } col.c-how { width: 36%; }
 
-  .pill { display: inline-block; padding: .2mm 2mm; border-radius: 10px; font-size: 8.3pt; font-weight: 600; white-space: nowrap; }
+  .pill { display: inline-block; padding: .3mm 2mm; border-radius: 9px; font-size: 8pt; font-weight: 600; line-height: 1.35; }
   .live { background: var(--green-bg); color: var(--green); }
-  .apply { background: var(--orange-bg); color: #b35400; }
-  .agree { background: var(--navy-bg); color: var(--navy); }
-  .add { background: var(--blue-bg); color: var(--blue); }
+  .created { background: var(--orange-bg); color: #b35400; }
+  .notstarted { background: var(--grey-bg); color: var(--muted); }
   .yes { color: var(--green); font-weight: 600; }
   .no { color: var(--muted); }
-  .tbc { color: #b35400; font-weight: 600; }
 
-  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 5mm; margin: 3mm 0 0; font-size: 8.8pt; }
+  .legend { display: grid; grid-template-columns: 1fr; gap: 1.2mm; margin: 3mm 0 0; font-size: 8.8pt; }
   .legend div { display: flex; gap: 2mm; align-items: baseline; }
 
   ol.order { margin: 1mm 0 0; padding-inline-start: 6mm; }
   ol.order li { margin-bottom: 1.6mm; }
   .ask { margin-top: 5mm; background: var(--navy); color: #fff; padding: 3.5mm 4.5mm; border-radius: 3px; break-inside: avoid; page-break-inside: avoid; }
   .ask b { color: var(--orange); }
-  .foot { margin-top: 4mm; font-size: 8.3pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; }
+  .sources { margin-top: 4mm; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; }
+  .sources h3 { font-size: 9pt; color: var(--navy); margin: 0 0 1mm; }
+  .sources ul { margin: 0; padding-inline-start: 5mm; }
+  .sources li { margin-bottom: .6mm; word-break: break-all; }
+  .sources a { color: var(--muted); }
+  bdi { unicode-bidi: isolate; }
 
   @media screen {
     body { background: #e9edf1; }
@@ -86,7 +96,7 @@
   @media screen and (max-width: 700px) {
     .doc { padding: 16px; margin: 0; }
     table { font-size: 8pt; }
-    .legend { grid-template-columns: 1fr; }
+    .summary .cols { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -97,186 +107,221 @@
 <section class="lang" dir="rtl" lang="ar">
   <div class="cover">
     <div class="brand">DOAB<span>NO</span></div>
-    <h1>مقترحات الربط لكل دولة<br><span style="font-size:13pt;color:var(--muted);font-weight:500">Integration suggestions by country</span></h1>
+    <h1>حالة الربط وخطة الربط لكل دولة<br><span style="font-size:13pt;color:var(--muted);font-weight:500">Integration status and plan by country</span></h1>
     <div class="meta"><b>إلى:</b> الأستاذ فهد الخلف، شركة JEC &nbsp;·&nbsp; <b>التاريخ:</b> 16 نوفمبر 2026</div>
   </div>
 
+  <div class="summary">
+    <h3>الملخص: الوضع الحالي بتاريخ 16 نوفمبر 2026</h3>
+    <div class="cols">
+      <div>
+        <h4 class="ok">ما يعمل الآن</h4>
+        <ul>
+          <li><b>السعودية فقط:</b> أسعار إكسترا والنهدي وساكو تُقرأ تلقائياً مرة يومياً من صفحات المنتجات العامة، وتظهر في الموقع.</li>
+          <li>حوالي 1,300 منتج، تتحدث يومياً منذ 8 نوفمبر 2026. آخر تشغيل (15 نوفمبر): إكسترا 684، النهدي 624، ساكو 7 أسعار.</li>
+          <li>هذه المتاجر الثلاثة <b>بدون رابط عمولة وبدون عمولة</b>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="not">ما لا يعمل بعد</h4>
+        <ul>
+          <li><b>لم ننضم إلى أي شبكة عمولة ولم نحصل على أي موافقة.</b> برنامج شركاء أمازون (السعودية، الإمارات، أمريكا، بريطانيا) وAwin (تشمل ShareASale) وCJ: لم نسجل بعد، بانتظار بيانات الشركة وبيانات استلام المدفوعات واجتماع التسجيل.</li>
+          <li><b>نون:</b> تم إنشاء الحساب (باسم JEC) لكنه غير مفعّل: لا توجد روابط نون في الموقع، وصرف المدفوعات يحتاج سجلاً تجارياً.</li>
+          <li><b>فئة الحيوانات الأليفة:</b> أضيفت إلى التطبيق، ولا يوجد أي متجر مربوط، وعدد المنتجات صفر.</li>
+          <li><b>الكويت وقطر والبحرين وعُمان:</b> يمكن اختيارها في التطبيق، ولا يوجد أي متجر مربوط.</li>
+          <li>الإمارات وأمريكا وبريطانيا: لا يوجد أي متجر مربوط.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bottom">النتيجة: الموقع لا يحقق أي عمولة حتى اليوم.</p>
+  </div>
+
   <div class="intro">
-    <p>يوضح هذا المستند المتاجر المقترحة لكل دولة، وطريقة ربط كل متجر بدعبنو، وهل يحقق عمولة.</p>
-    <p><b>نعتمد فقط شبكات العمولة الواردة في وثيقة المتطلبات:</b> برنامج شركاء أمازون (السعودية، الولايات المتحدة، المملكة المتحدة، ومعها أمازون الإمارات من نفس العائلة)، وشبكة Awin (وتشمل ShareASale بعد اندماجهما في 2025)، وشبكة CJ، وبرنامج نون للتسويق بالعمولة (تم الانضمام إليه).</p>
+    <p><b>نعتمد فقط شبكات العمولة الواردة في وثيقة المتطلبات:</b> برنامج شركاء أمازون (السعودية، الولايات المتحدة، المملكة المتحدة، ومعها أمازون الإمارات)، وشبكة Awin (وتشمل ShareASale)، وشبكة CJ، وبرنامج نون للتسويق بالعمولة.</p>
     <p>المتجر غير الموجود على هذه الشبكات نربطه بإحدى طريقتين:</p>
     <ul>
-      <li><b>قارئ صفحات المتجر:</b> يقرأ الأسعار يومياً من صفحات المنتجات العامة، فقط حيث يسمح موقع المتجر بذلك. يعطي الأسعار بدون عمولة. يعمل الآن مع إكسترا والنهدي وساكو في السعودية.</li>
-      <li><b>اتفاقية مباشرة مع المتجر:</b> ملف أسعار أو رابط عمولة يتفق عليه مع المتجر نفسه.</li>
+      <li><b>قارئ صفحات المتجر:</b> يقرأ الأسعار يومياً من صفحات المنتجات العامة، فقط حيث يسمح ملف robots.txt في موقع المتجر بذلك. يعطي الأسعار بدون عمولة.</li>
+      <li><b>اتفاقية مباشرة مع المتجر:</b> ملف أسعار أو رابط عمولة يتفق عليه مع المتجر نفسه. هذه هي الطريقة الوحيدة للعمولة مع هذه المتاجر.</li>
     </ul>
+    <p>عمود "الحالة" يبين الوضع اليوم، وعمود "طريقة الربط" يبين الخطة.</p>
   </div>
 
   <div class="legend">
-    <div><span class="pill live">يعمل الآن</span> مربوط ويظهر في الموقع</div>
-    <div><span class="pill apply">جاهز للتقديم</span> نقدم على البرنامج فور الموافقة</div>
-    <div><span class="pill add">جاهز للإضافة</span> يمكن إضافته بقارئ الصفحات</div>
-    <div><span class="pill agree">يحتاج اتفاقية</span> يتطلب تواصلاً مع المتجر</div>
-    <div><span class="tbc">قيد التأكيد</span> لم نجد مصدراً مؤكداً بعد</div>
+    <div><span class="pill live">الأسعار مباشرة وتتحدث يوميًا (بدون عمولة)</span> الأسعار تظهر في الموقع الآن، بدون رابط عمولة</div>
+    <div><span class="pill created">الحساب منشأ، غير مفعّل</span> الحساب موجود، لا روابط في الموقع ولا مدفوعات بعد</div>
+    <div><span class="pill notstarted">لم يبدأ</span> لم يتم أي ربط أو تسجيل بعد</div>
   </div>
 
   <div class="market">
-    <h2>المملكة العربية السعودية <small>متاحة الآن</small></h2>
+    <h2>المملكة العربية السعودية <small>أسعار 3 متاجر مباشرة</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">نون</td><td>كل الفئات</td><td>برنامج نون للتسويق بالعمولة</td><td class="yes">نعم</td><td><span class="pill live">يعمل الآن</span></td></tr>
-        <tr><td class="store">إكسترا</td><td>إلكترونيات وأجهزة</td><td>قارئ صفحات المتجر</td><td class="no">لا</td><td><span class="pill live">يعمل الآن</span></td></tr>
-        <tr><td class="store">النهدي</td><td>صيدلية وتجميل</td><td>قارئ صفحات المتجر</td><td class="no">لا</td><td><span class="pill live">يعمل الآن</span></td></tr>
-        <tr><td class="store">ساكو</td><td>منزل وعدد</td><td>قارئ صفحات المتجر</td><td class="no">لا</td><td><span class="pill live">يعمل الآن</span></td></tr>
-        <tr><td class="store">أمازون السعودية</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">جرير</td><td>إلكترونيات وكتب</td><td>اتفاقية مباشرة (موقع جرير لا يسمح بقراءة الصفحات)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">شرف DG، إكسايت، كارفور، فيرجن</td><td>إلكترونيات، بقالة</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، ممزورلد، سيفورا</td><td>أزياء، أطفال، تجميل</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">إكسترا، النهدي، ساكو</td><td>إلكترونيات، صيدلية، منزل</td><td><span class="pill live">الأسعار مباشرة وتتحدث يوميًا (بدون عمولة)</span></td><td class="no">لا</td><td>قارئ صفحات المتجر يعمل يومياً. ليست على Awin أو CJ (تحققنا في 16 نوفمبر 2026)، فالعمولة فقط باتفاقية مباشرة.</td></tr>
+        <tr><td class="store">نون</td><td>كل الفئات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="yes">نعم بعد التفعيل</td><td>برنامج نون للتسويق بالعمولة. يلزم سجل تجاري لصرف المدفوعات، ثم نضيف روابط نون إلى الموقع.</td></tr>
+        <tr><td class="store">أمازون السعودية</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>برنامج شركاء أمازون (amazon.sa). نسجل فور وصول بيانات الشركة واستلام المدفوعات.</td></tr>
+        <tr><td class="store">شرف DG، أُناس، سنتربوينت/ماكس، ممزورلد، سيفورا</td><td>إلكترونيات، أزياء، أطفال، تجميل</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026). مواقعها تسمح بقارئ الصفحات، فنضيف أسعارها به.</td></tr>
+        <tr><td class="store">جرير</td><td>إلكترونيات وكتب</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجود على Awin أو CJ. موقع جرير يمنع قراءة صفحات المنتجات، فالربط باتفاقية مباشرة فقط.</td></tr>
+        <tr><td class="store">إكسايت، كارفور، نمشي</td><td>إلكترونيات، بقالة، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ. مواقعها لم تسمح بفحصنا أو لم تستجب في 16 نوفمبر 2026، فلا نستخدم قارئ الصفحات، والربط باتفاقية مباشرة فقط.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">فيرجن ميجاستور السعودية: تعذر الوصول إلى الموقع في 16 نوفمبر 2026 (خطأ في شهادة الموقع)، لذا لم ندرجه.</p>
+  </div>
+
+  <div class="market">
+    <h2>الإمارات العربية المتحدة <small>لا يوجد متجر مربوط</small></h2>
+    <table>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
+      <tbody>
+        <tr><td class="store">نون الإمارات</td><td>كل الفئات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="yes">نعم بعد التفعيل</td><td>نفس حساب نون (البرنامج يغطي الإمارات). نفس شرط السجل التجاري.</td></tr>
+        <tr><td class="store">أمازون الإمارات</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>برنامج شركاء أمازون (amazon.ae)، حساب منفصل عن السعودية.</td></tr>
+        <tr><td class="store">شرف DG، جمبو، أُناس، سنتربوينت/ماكس، سيفورا، بوتس، ممزورلد، فيرست كراي</td><td>إلكترونيات، أزياء، تجميل، أطفال</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026). مواقعها تسمح بقارئ الصفحات.</td></tr>
+        <tr><td class="store">كارفور، نمشي</td><td>بقالة، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ. موقعاهما لم يستجيبا لفحصنا في 16 نوفمبر 2026، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="market">
-    <h2>الإمارات العربية المتحدة</h2>
+    <h2>الكويت <small>يمكن اختيارها في التطبيق، لا يوجد متجر مربوط</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">نون الإمارات</td><td>كل الفئات</td><td>برنامج نون للتسويق بالعمولة (نفس الحساب، يغطي الإمارات)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">أمازون الإمارات</td><td>كل الفئات</td><td>برنامج شركاء أمازون (حساب منفصل عن السعودية)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">شرف DG، جمبو</td><td>إلكترونيات</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">كارفور</td><td>بقالة ومنزل</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس، ممزورلد، فيرست كراي</td><td>أزياء، تجميل، أطفال</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="market">
-    <h2>الكويت <small>قريباً</small></h2>
-    <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
-      <tbody>
-        <tr><td class="store">أمازون الإمارات (شحن للكويت)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">نون (يوصل للكويت منذ 2025)</td><td>كل الفئات</td><td>برنامج نون (نسأل نون عن عمولة طلبات الكويت)</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">إكسايت، بيست اليوسفي، يوريكا، بلينك</td><td>إلكترونيات</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">جرير، لولو، أورشوبي</td><td>إلكترونيات، كتب، بقالة</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس</td><td>أزياء وتجميل</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أمازون الإمارات (يشحن للكويت)</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>حساب amazon.ae. شروط عمولة أمازون الإمارات لا تقيد دولة العميل أو دولة الشحن، فطلبات الكويت عبر رابطنا تحتسب.</td></tr>
+        <tr><td class="store">نون (يوصل للكويت)</td><td>كل الفئات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="no">لا حالياً</td><td>برنامج نون المنشور يغطي الإمارات والسعودية ومصر فقط، فطلبات الكويت لا تحقق عمولة اليوم. نطلب من نون إضافة الكويت إلى حسابنا.</td></tr>
+        <tr><td class="store">إكسايت، بيست اليوسفي، يوريكا، بلينك، لولو، أورشوبي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس</td><td>إلكترونيات، بقالة، أزياء، تجميل</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026). مواقعها تسمح بقارئ الصفحات (بيست اليوسفي يطلب 10 ثوانٍ بين الصفحات، بين 04:00 و08:45 بتوقيت UTC).</td></tr>
+        <tr><td class="store">جرير، نمشي</td><td>إلكترونيات وكتب، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودين على Awin أو CJ. جرير يمنع قراءة صفحات المنتجات، وموقع نمشي لم يستجب لفحصنا، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
     <p class="note">كارفور أغلق فروعه في الكويت (سبتمبر 2025) فلا ندرجه.</p>
   </div>
 
   <div class="market">
-    <h2>قطر <small>قريباً</small></h2>
+    <h2>قطر <small>يمكن اختيارها في التطبيق، لا يوجد متجر مربوط</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">أمازون الإمارات (شحن لقطر)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">نون (يوصل لقطر منذ 2025)</td><td>كل الفئات</td><td>برنامج نون (نسأل عن عمولة طلبات قطر)</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">جمبو قطر، جرير، فيرجن</td><td>إلكترونيات وكتب</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">إلكترونيات، فناك، ألف ستورز، لولو</td><td>إلكترونيات، بقالة</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا</td><td>أزياء وتجميل</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أمازون الإمارات (يشحن لقطر)</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>حساب amazon.ae. الشروط لا تقيد دولة العميل، فطلبات قطر تحتسب.</td></tr>
+        <tr><td class="store">نون (يوصل لقطر)</td><td>كل الفئات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="no">لا حالياً</td><td>قطر ليست ضمن برنامج نون المنشور (الإمارات والسعودية ومصر). نطلب من نون إضافتها.</td></tr>
+        <tr><td class="store">جمبو قطر (js.qa)، فناك، لولو، سنتربوينت/ماكس، سيفورا</td><td>إلكترونيات، بقالة، أزياء، تجميل</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026). مواقعها تسمح بقارئ الصفحات.</td></tr>
+        <tr><td class="store">جرير، فيرجن، كارفور، نمشي، أُناس</td><td>إلكترونيات، بقالة، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ. جرير يمنع قراءة صفحات المنتجات، والبقية لم تسمح مواقعها في قطر بفحصنا أو لم تستجب، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
-    <p class="note">قطر فيها أقل عدد من متاجر الإلكترونيات الجاهزة للربط بين الدول الثماني. وضع كارفور في قطر قيد التأكيد.</p>
+    <p class="note">كارفور ما زال يعمل في قطر (لم يُعلن خروجه منها). إلكترونيات: الموقع غير متاح في 16 نوفمبر 2026، وألف ستورز: الموقع رفض الوصول في 16 نوفمبر 2026، لذا لم ندرجهما.</p>
   </div>
 
   <div class="market">
-    <h2>البحرين <small>قريباً</small></h2>
+    <h2>البحرين <small>يمكن اختيارها في التطبيق، لا يوجد متجر مربوط</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">أمازون الإمارات (شحن للبحرين)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">نون</td><td>كل الفئات</td><td>التوصيل للبحرين غير مؤكد</td><td class="tbc">قيد التأكيد</td><td><span class="tbc">قيد التأكيد</span></td></tr>
-        <tr><td class="store">شرف DG البحرين، جرير، لولو، فيرجن، أشرفز</td><td>إلكترونيات، بقالة</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">نمشي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس، أورشوبي</td><td>أزياء، تجميل، منزل</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أمازون الإمارات (يشحن للبحرين)</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>حساب amazon.ae. الشروط لا تقيد دولة العميل، فطلبات البحرين تحتسب.</td></tr>
+        <tr><td class="store">نون (يوصل للبحرين)</td><td>كل الفئات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="no">لا حالياً</td><td>موقع نون في البحرين يعلن التوصيل للبحرين، لكن البحرين ليست ضمن برنامج نون المنشور. نطلب من نون إضافتها.</td></tr>
+        <tr><td class="store">شرف DG البحرين، لولو، أورشوبي، أُناس، سنتربوينت/ماكس، سيفورا، بوتس</td><td>إلكترونيات، بقالة، أزياء، تجميل</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026). مواقعها تسمح بقارئ الصفحات.</td></tr>
+        <tr><td class="store">جرير، فيرجن، نمشي</td><td>إلكترونيات، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ. جرير يمنع قراءة صفحات المنتجات، وفيرجن ونمشي لم يسمحا بفحصنا أو لم يستجيبا، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
-    <p class="note">كارفور أغلق في البحرين (سبتمبر 2025) فلا ندرجه.</p>
+    <p class="note">أشرفز: لم نجد له موقعاً للتسوق في 16 نوفمبر 2026 (تطبيق فقط)، لذا لم ندرجه. كارفور أغلق في البحرين (سبتمبر 2025).</p>
   </div>
 
   <div class="market">
-    <h2>عُمان <small>قريباً</small></h2>
+    <h2>عُمان <small>يمكن اختيارها في التطبيق، لا يوجد متجر مربوط</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">أمازون الإمارات (شحن لعُمان)</td><td>كل الفئات</td><td>برنامج شركاء أمازون</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">نون (يوصل لعُمان منذ 2025)</td><td>كل الفئات</td><td>برنامج نون (نسأل عن عمولة طلبات عُمان)</td><td class="tbc">قيد التأكيد</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">لولو، شرف DG عُمان</td><td>بقالة وإلكترونيات</td><td>اتفاقية مباشرة، أو قارئ الصفحات إن سمح الموقع (قيد التأكيد)</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">أورشوبي، نمشي، أُناس، سنتربوينت/ماكس، سيفورا</td><td>منزل، أزياء، تجميل</td><td>اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أمازون الإمارات (يشحن لعُمان)</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>حساب amazon.ae. الشروط لا تقيد دولة العميل، فطلبات عُمان تحتسب.</td></tr>
+        <tr><td class="store">نون (يوصل لعُمان)</td><td>كل الفئات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="no">لا حالياً</td><td>عُمان ليست ضمن برنامج نون المنشور. نطلب من نون إضافتها.</td></tr>
+        <tr><td class="store">شرف DG عُمان، لولو، أورشوبي، أُناس، سنتربوينت/ماكس، سيفورا</td><td>إلكترونيات، بقالة، منزل، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026). مواقعها تسمح بقارئ الصفحات.</td></tr>
+        <tr><td class="store">نمشي</td><td>أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجود على Awin أو CJ، وموقعه لم يستجب لفحصنا، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
     <p class="note">التسوق الإلكتروني في عُمان أغلبه بقالة، لذا نتوقع حجماً أقل في الإلكترونيات. كارفور أغلق في عُمان (يناير 2025).</p>
   </div>
 
   <div class="market">
-    <h2>الولايات المتحدة الأمريكية</h2>
+    <h2>الولايات المتحدة الأمريكية <small>لا يوجد متجر مربوط</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">أمازون أمريكا</td><td>كل الفئات</td><td>برنامج شركاء أمازون (أمريكا)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">بست باي، وولمارت، تارجت، هوم ديبوت، ألتا</td><td>إلكترونيات، كل الفئات، منزل، تجميل</td><td>نتحقق من وجودها على CJ أو Awin (قيد التأكيد)، وإلا اتفاقية مباشرة أو قارئ الصفحات</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
-        <tr><td class="store">ميسيز، نوردستروم، سيفورا أمريكا، B&amp;H</td><td>أزياء، تجميل، إلكترونيات</td><td>نتحقق من وجودها على CJ أو Awin (قيد التأكيد)، وإلا اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أمازون أمريكا</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>برنامج شركاء أمازون (أمريكا). هذا هو الخيار الوحيد للعمولة في أمريكا ضمن الشبكات المعتمدة.</td></tr>
+        <tr><td class="store">وولمارت، تارجت، هوم ديبوت، ألتا، نوردستروم، سيفورا أمريكا، B&amp;H</td><td>كل الفئات، منزل، تجميل، أزياء، إلكترونيات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودة على Awin أو CJ (تحققنا في 16 نوفمبر 2026): وولمارت وتارجت وهوم ديبوت وألتا وB&amp;H على Impact، ونوردستروم على Rakuten، وسيفورا أمريكا لها برنامج خاص بها. مواقعها تسمح بقارئ الصفحات.</td></tr>
+        <tr><td class="store">بست باي، ميسيز</td><td>إلكترونيات، أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجودين على Awin أو CJ (بست باي على Impact، ميسيز على Rakuten). موقعاهما لم يسمحا بفحصنا أو لم يستجيبا، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
-    <p class="note">بحثنا وجد أغلب المتاجر الأمريكية الكبرى على شبكات أخرى غير المعتمدة لدينا، لذلك أمازون هو الخيار المؤكد حالياً في أمريكا.</p>
   </div>
 
   <div class="market">
-    <h2>المملكة المتحدة</h2>
+    <h2>المملكة المتحدة <small>لا يوجد متجر مربوط</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>ماذا يبيع</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">أمازون بريطانيا</td><td>كل الفئات</td><td>برنامج شركاء أمازون (بريطانيا)</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">Currys</td><td>إلكترونيات</td><td>Awin، مع ملف منتجات وأسعار</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">Very</td><td>كل الفئات</td><td>Awin، مع ملف منتجات وأسعار</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">AO</td><td>أجهزة منزلية</td><td>Awin</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">Boots</td><td>صيدلية وتجميل</td><td>Awin</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">Lookfantastic</td><td>تجميل</td><td>Awin</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">Argos</td><td>كل الفئات</td><td>CJ، مع ملف منتجات</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">John Lewis، ASOS، JD Sports</td><td>كل الفئات، أزياء</td><td>ليست على Awin/CJ حالياً (قيد التأكيد)، اتفاقية مباشرة</td><td class="tbc">قيد التأكيد</td><td><span class="pill agree">يحتاج اتفاقية</span></td></tr>
+        <tr><td class="store">أمازون بريطانيا</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>برنامج شركاء أمازون (بريطانيا).</td></tr>
+        <tr><td class="store">Currys</td><td>إلكترونيات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على Awin: نعم، رقم البرنامج <bdi>1599</bdi>. نقدم بعد الانضمام إلى Awin.</td></tr>
+        <tr><td class="store">Very</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على Awin: نعم، مع ملف منتجات (شروطه تمنع استخدام الملف في إعلانات Google Shopping).</td></tr>
+        <tr><td class="store">AO</td><td>أجهزة منزلية</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على Awin: نعم، رقم البرنامج <bdi>19526</bdi>.</td></tr>
+        <tr><td class="store">Boots</td><td>صيدلية وتجميل</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على Awin: نعم، رقم البرنامج <bdi>2041</bdi>. الروابط يجب أن تذهب إلى موقع Boots البريطاني.</td></tr>
+        <tr><td class="store">Lookfantastic</td><td>تجميل</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على Awin: نعم، رقم البرنامج <bdi>2082</bdi>.</td></tr>
+        <tr><td class="store">JD Sports</td><td>أزياء رياضية</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على Awin: نعم، رقم البرنامج <bdi>22169</bdi>. بريطانيا بالدعوة فقط، فنطلب الدعوة من Awin.</td></tr>
+        <tr><td class="store">Argos</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>موجود على CJ: نعم (حسب أدلة برامج العمولة العامة). نقدم بعد الانضمام إلى CJ.</td></tr>
+        <tr><td class="store">John Lewis</td><td>كل الفئات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجود على Awin أو CJ (تحققنا في 16 نوفمبر 2026)، برنامجه على Impact. موقعه يسمح بقارئ الصفحات.</td></tr>
+        <tr><td class="store">ASOS</td><td>أزياء</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>غير موجود على Awin أو CJ لبريطانيا (تحققنا في 16 نوفمبر 2026). موقعه لم يستجب لفحصنا، فالربط باتفاقية مباشرة فقط.</td></tr>
       </tbody>
     </table>
-    <p class="note">بريطانيا هي أفضل سوق للبدء عبر Awin، لأن عدة متاجر تعطي ملفات منتجات وأسعار جاهزة عبر شبكة واحدة. كل متجر على Awin أو CJ يوافق على طلبنا بشكل منفصل.</p>
+    <p class="note">بريطانيا هي أفضل سوق للبدء عبر Awin، لأن ستة متاجر فيها موجودة على Awin. كل متجر على Awin أو CJ يوافق على طلبنا بشكل منفصل بعد انضمامنا للشبكة.</p>
   </div>
 
   <div class="market">
-    <h2>فئة جديدة: الحيوانات الأليفة <small>السعودية والإمارات</small></h2>
+    <h2>فئة الحيوانات الأليفة <small>أضيفت للتطبيق، صفر منتجات</small></h2>
     <table>
-      <colgroup><col class="c-store"><col class="c-sells"><col class="c-how"><col class="c-comm"><col class="c-status"></colgroup>
-      <thead><tr><th>المتجر</th><th>الدولة</th><th>طريقة الربط</th><th>عمولة؟</th><th>الحالة</th></tr></thead>
+      <colgroup><col class="c-store"><col class="c-sells"><col class="c-status"><col class="c-comm"><col class="c-how"></colgroup>
+      <thead><tr><th>المتجر</th><th>الدولة</th><th>الحالة</th><th>عمولة؟</th><th>طريقة الربط (الخطة)</th></tr></thead>
       <tbody>
-        <tr><td class="store">نون (قسم الحيوانات الأليفة)</td><td>السعودية، الإمارات</td><td>برنامج نون للتسويق بالعمولة</td><td class="yes">نعم</td><td><span class="pill live">يعمل الآن</span> (نضيف القسم)</td></tr>
-        <tr><td class="store">أمازون (قسم الحيوانات الأليفة)</td><td>السعودية، الإمارات</td><td>برنامج شركاء أمازون</td><td class="yes">نعم</td><td><span class="pill apply">جاهز للتقديم</span></td></tr>
-        <tr><td class="store">النهدي (قسم الحيوانات الأليفة)</td><td>السعودية</td><td>قارئ صفحات المتجر (النهدي مربوط حالياً)</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
-        <tr><td class="store">Petzone بت زون</td><td>السعودية، الإمارات (والكويت)</td><td>قارئ صفحات المتجر، يسمح موقعهم بذلك. للعمولة: اتفاقية مباشرة</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
-        <tr><td class="store">Pet Arabia بت أرابيا</td><td>السعودية، الإمارات</td><td>قارئ صفحات المتجر، يسمح موقعهم بذلك. للعمولة: اتفاقية مباشرة</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
-        <tr><td class="store">Pet Corner بت كورنر</td><td>الإمارات</td><td>قارئ صفحات المتجر، يسمح موقعهم بقراءة صفحات المنتجات (عدا بعض الأدوية البيطرية)</td><td class="no">لا</td><td><span class="pill add">جاهز للإضافة</span></td></tr>
+        <tr><td class="store">نون (قسم الحيوانات الأليفة)</td><td>السعودية، الإمارات</td><td><span class="pill created">الحساب منشأ، غير مفعّل</span></td><td class="yes">نعم بعد التفعيل</td><td>نضيف القسم بعد تفعيل حساب نون.</td></tr>
+        <tr><td class="store">أمازون (قسم الحيوانات الأليفة)</td><td>السعودية، الإمارات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="yes">نعم بعد الموافقة</td><td>برنامج شركاء أمازون.</td></tr>
+        <tr><td class="store">النهدي (قسم الحيوانات الأليفة)</td><td>السعودية</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">لا</td><td>قارئ الصفحات يعمل مع النهدي، لكن قسم الحيوانات الأليفة لم يُضف بعد. الموقع يسمح بذلك.</td></tr>
+        <tr><td class="store">Petzone بت زون (petzone.com)</td><td>السعودية، الإمارات، الكويت</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>قارئ الصفحات: الموقع يسمح بذلك.</td></tr>
+        <tr><td class="store">Pet Arabia بت أرابيا (petarabia.com)</td><td>السعودية، الإمارات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>قارئ الصفحات: الموقع يسمح بصفحات المنتجات.</td></tr>
+        <tr><td class="store">Pet Corner بت كورنر (petcornerdubai.com)</td><td>الإمارات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>قارئ الصفحات: الموقع يسمح بصفحات المنتجات، عدا بعض صفحات دواء Bravecto.</td></tr>
+        <tr><td class="store">PetSky بت سكاي (petskyonline.com)</td><td>الإمارات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>قارئ الصفحات: الموقع يسمح بصفحات المنتجات (يمنع صفحات البحث فقط).</td></tr>
+        <tr><td class="store">The Petshop ذا بت شوب (thepetshop.com)</td><td>الإمارات</td><td><span class="pill notstarted">لم يبدأ</span></td><td class="no">فقط باتفاقية مباشرة</td><td>قارئ الصفحات: الموقع يسمح بصفحات المنتجات (يمنع السلة والحساب فقط).</td></tr>
       </tbody>
     </table>
-    <p class="note">لم نجد أياً من متاجر الحيوانات الأليفة المحلية على Awin أو CJ (قيد التأكيد). متاجر أخرى ظهرت في البحث ولم نتحقق منها بعد: Pet Show (السعودية)، PetSky و The Petshop (الإمارات).</p>
+    <p class="note">لا يوجد أي من متاجر الحيوانات الأليفة المحلية على Awin أو CJ (تحققنا في 16 نوفمبر 2026). Pet Show (السعودية): لم نجد له موقعاً للتسوق في 16 نوفمبر 2026 (تطبيق فقط)، لذا لم ندرجه.</p>
   </div>
 
   <h2>الترتيب المقترح</h2>
   <ol class="order">
-    <li><b>التسجيل في برنامج شركاء أمازون</b> للسعودية ثم الإمارات، ثم أمريكا وبريطانيا. بعد 10 مبيعات خلال 30 يوماً تتيح أمازون بيانات المنتجات والأسعار مباشرة.</li>
-    <li><b>بريطانيا عبر Awin و CJ:</b> Currys و Very و AO و Boots و Lookfantastic على Awin، و Argos على CJ.</li>
-    <li><b>نون:</b> تفعيل الإمارات وقسم الحيوانات الأليفة، وسؤال نون عن العمولة على طلبات الكويت وقطر وعُمان. ونسأل أمازون نفس السؤال عن طلبات أمازون الإمارات من دول الخليج.</li>
-    <li><b>الحيوانات الأليفة:</b> إضافة بت زون وبت أرابيا وبت كورنر وقسم النهدي عبر قارئ الصفحات، مع أقسام أمازون ونون.</li>
-    <li><b>اتفاقيات مباشرة:</b> نبدأ بجرير (يغطي السعودية وأربع دول خليجية)، ثم شرف DG وإكسايت ولولو، ثم مجموعات الأزياء (نمشي، أُناس، سنتربوينت/ماكس).</li>
-    <li><b>دول الخليج الجديدة:</b> نطلقها بحالة "قريباً"، ونبدأ بالكويت ثم قطر والبحرين وعُمان.</li>
+    <li><b>التسجيل في برنامج شركاء أمازون</b> للسعودية ثم الإمارات (يغطي أيضاً طلبات الكويت وقطر والبحرين وعُمان)، ثم أمريكا وبريطانيا. بعد 10 مبيعات خلال 30 يوماً تتيح أمازون بيانات المنتجات والأسعار مباشرة.</li>
+    <li><b>تفعيل نون:</b> استخراج السجل التجاري لصرف المدفوعات، ثم إضافة روابط نون للسعودية والإمارات وقسم الحيوانات الأليفة، وطلب إضافة الكويت وقطر والبحرين وعُمان إلى حسابنا.</li>
+    <li><b>بريطانيا عبر Awin و CJ:</b> Currys و Very و AO و Boots و Lookfantastic و JD Sports على Awin، و Argos على CJ.</li>
+    <li><b>الحيوانات الأليفة:</b> إضافة بت زون وبت أرابيا وبت كورنر وبت سكاي وذا بت شوب وقسم النهدي عبر قارئ الصفحات.</li>
+    <li><b>قارئ الصفحات في الخليج:</b> إضافة المتاجر التي تسمح مواقعها بذلك (شرف DG، إكسايت الكويت، لولو، أُناس، سنتربوينت/ماكس، سيفورا، بوتس، وغيرها في الجداول أعلاه).</li>
+    <li><b>اتفاقيات مباشرة:</b> نبدأ بجرير (يغطي السعودية وأربع دول خليجية)، ثم نمشي وكارفور وإكسايت السعودية، للعمولة أو حيث لا يسمح الموقع بقارئ الصفحات.</li>
   </ol>
 
-  <div class="ask"><b>ما نحتاجه منكم:</b> الموافقة على التسجيل باسم الشركة في برنامج شركاء أمازون (السعودية، الإمارات، أمريكا، بريطانيا) وشبكتي Awin و CJ، مع بيانات الشركة وبيانات استلام المدفوعات، واجتماع قصير لاختيار المتاجر التي نتواصل معها للاتفاقيات المباشرة (ونرحب بأي تعارف لديكم مع جرير أو غيرها).</div>
+  <div class="ask"><b>ما نحتاجه منكم:</b> الموافقة على التسجيل باسم الشركة في برنامج شركاء أمازون (السعودية، الإمارات، أمريكا، بريطانيا) وشبكتي Awin و CJ، مع بيانات الشركة وبيانات استلام المدفوعات؛ والسجل التجاري لتفعيل مدفوعات نون؛ واجتماع قصير للتسجيل واختيار المتاجر التي نتواصل معها للاتفاقيات المباشرة (ونرحب بأي تعارف لديكم مع جرير أو غيرها).</div>
 
-  <p class="foot">مصدر المعلومات: بحث في الصفحات العامة للمتاجر والشبكات (نوفمبر 2026). قوائم الشبكات تتغير، ونؤكد كل متجر داخل الشبكة قبل الاعتماد عليه.</p>
+  <div class="sources" dir="rtl">
+    <h3>المصادر التي راجعناها (16 نوفمبر 2026)</h3>
+    <ul>
+      <li>شروط عمولة أمازون الإمارات: <a href="https://affiliate-program.amazon.ae/help/operating/policies" dir="ltr">affiliate-program.amazon.ae/help/operating/policies</a> واتفاقية التشغيل <a href="https://affiliate-program.amazon.ae/help/operating/agreement" dir="ltr">affiliate-program.amazon.ae/help/operating/agreement</a></li>
+      <li>دول الشحن من أمازون الإمارات: <a href="https://www.amazon.ae/gp/help/customer/display.html?nodeId=GCBBSZMUXA6U2P8R" dir="ltr">amazon.ae Global Export</a></li>
+      <li>دول برنامج نون: <a href="https://uppromote.com/affiliate-directory/noon/" dir="ltr">uppromote.com/affiliate-directory/noon</a>؛ نون البحرين: <a href="https://www.noon.com/bahrain-en/" dir="ltr">noon.com/bahrain-en</a></li>
+      <li>Awin: <a href="https://ui.awin.com/merchant-profile/1599" dir="ltr">Currys 1599</a>، <a href="https://ui.awin.com/merchant-profile/19526" dir="ltr">AO 19526</a>، <a href="https://ui.awin.com/merchant-profile/2041" dir="ltr">Boots 2041</a>، <a href="https://ui.awin.com/merchant-profile-terms/2082/brand" dir="ltr">Lookfantastic 2082</a>، <a href="https://ui.awin.com/merchant-profile/22169" dir="ltr">JD Sports 22169</a>، <a href="https://ui.awin.com/merchant-profile-terms/17312" dir="ltr">Very Ireland</a>، <a href="https://www.awin.com/ie/podcasts/awin-talks-app-tracking" dir="ltr">Very on Awin</a>، <a href="https://ao.com/affiliates" dir="ltr">ao.com/affiliates</a></li>
+      <li>CJ و Argos: <a href="https://uppromote.com/affiliate-directory/argos/" dir="ltr">uppromote.com/affiliate-directory/argos</a></li>
+      <li>متاجر على شبكات أخرى: <a href="https://www.affilitizer.com/programs/ounass.com" dir="ltr">Ounass</a>، <a href="https://www.affilitizer.com/programs/namshi.com" dir="ltr">Namshi</a>، <a href="https://affi.io/m/sharaf-dg" dir="ltr">Sharaf DG</a>، <a href="https://www.affilitizer.com/programs/asos.com" dir="ltr">ASOS</a>، <a href="https://www.prolificnorth.co.uk/news/newcastles-silverbean-appointed-john-lewis-lead-affiliate-programme/" dir="ltr">John Lewis (Impact)</a>، <a href="https://ulta.com/company/affiliate" dir="ltr">Ulta</a>، <a href="https://affiliates.walmart.com/terms" dir="ltr">Walmart</a>، <a href="https://partners.target.com/faqs" dir="ltr">Target</a>، <a href="https://geniuslink.com/blog/best-buy-affiliate-program/" dir="ltr">Best Buy</a>، <a href="https://affilimate.com/programs/nordstrom-affiliate-program/" dir="ltr">Nordstrom</a>، <a href="https://www.marketingbrew.com/stories/2025/10/28/sephora-creator-storefront-strategy-affiliate-marketing" dir="ltr">Sephora US</a>، <a href="https://affilimate.com/programs/bh-photo-affiliate-program/" dir="ltr">B&amp;H</a></li>
+      <li>كارفور: <a href="https://www.khaleejtimes.com/business/carrefour-exits-4-countries-hypermax-expands" dir="ltr">Khaleej Times</a>، <a href="https://www.gulf-times.com/story/549629/Carrefour-opens-new-store-in-Mirqab-Mall" dir="ltr">Gulf Times (Qatar)</a></li>
+      <li>ملفات robots.txt لمواقع المتاجر، مثل: <a href="https://www.jarir.com/robots.txt" dir="ltr">jarir.com</a>، <a href="https://saudi.sharafdg.com/robots.txt" dir="ltr">saudi.sharafdg.com</a>، <a href="https://www.xcite.com/robots.txt" dir="ltr">xcite.com</a>، <a href="https://js.qa/robots.txt" dir="ltr">js.qa</a>، <a href="https://www.petzone.com/robots.txt" dir="ltr">petzone.com</a>، <a href="https://petarabia.com/robots.txt" dir="ltr">petarabia.com</a>، <a href="https://petcornerdubai.com/robots.txt" dir="ltr">petcornerdubai.com</a>، <a href="https://petskyonline.com/robots.txt" dir="ltr">petskyonline.com</a>، <a href="https://www.thepetshop.com/robots.txt" dir="ltr">thepetshop.com</a></li>
+      <li>Pet Show: <a href="https://apps.apple.com/app/id1590741100" dir="ltr">App Store</a>؛ جمبو قطر: <a href="https://jumbosouq.com/about-us" dir="ltr">jumbosouq.com</a></li>
+    </ul>
+  </div>
 </section>
 
 
