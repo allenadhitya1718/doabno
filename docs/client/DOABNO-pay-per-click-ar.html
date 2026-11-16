@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>DOABNO: earning per click (CPC)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #0D2942; background: #fff; font-size: 13px; line-height: 1.75; }
+  .lang + .lang { page-break-before: always; }
+  h1 { margin: 0; font-size: 23px; }
+  .sub { margin: 2px 0 0; color: #5B6B7B; font-size: 12.5px; }
+  .bar { height: 4px; width: 64px; background: #FF7900; border-radius: 2px; margin: 10px 0 16px; }
+  h2 { margin: 18px 0 6px; font-size: 16px; color: #0D2942; border-inline-start: 4px solid #FF7900; padding-inline-start: 8px; }
+  p { margin: 4px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-inline-start: 20px; }
+  li { margin: 2px 0; }
+  .box { padding: 10px 14px; border-radius: 10px; background: #F3F6F9; margin: 10px 0; }
+  .box.orange { background: #FFF3E8; border: 1px solid #FFD3AD; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { padding: 7px 9px; border: 1px solid #DCE3EA; text-align: start; vertical-align: top; }
+  th { background: #0D2942; color: #fff; font-weight: 600; }
+  .ok { color: #1E7B4C; font-weight: 600; }
+  .no { color: #B23B1E; font-weight: 600; }
+  .flow { display: flex; gap: 6px; align-items: stretch; margin: 8px 0 12px; }
+  .flow div { flex: 1; padding: 8px; border-radius: 8px; background: #EEF3F8; text-align: center; font-size: 12px; }
+  .flow b { display: block; color: #FF7900; font-size: 15px; }
+  .src { font-size: 11px; color: #5B6B7B; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<div class="lang" lang="ar" dir="rtl">
+  <h1>الربح بالنقرات (CPC) في دوابنو</h1>
+  <p class="sub">شرح مبسّط وكيف يعمل في الموقع والتطبيق · 16 نوفمبر 2026</p>
+  <div class="bar"></div>
+
+  <div class="box orange"><b>باختصار:</b> المتجر يدفع لدوابنو مبلغًا صغيرًا عن كل زائر نرسله إلى موقعه عندما يضغط "زيارة المتجر"، حتى لو لم يشترِ. النظام جاهز ويسجّل كل نقرة، لكن <b>لا يوجد حتى الآن اتفاق دفع بالنقرة مع أي متجر أو شبكة، لذلك الإيراد الحالي صفر</b>.</div>
+
+  <h2>1. ما هو الربح بالنقرات؟</h2>
+  <p>هو اتفاق بين دوابنو والمتجر: كل مرة يضغط المستخدم على "زيارة المتجر" وينتقل إلى صفحة المنتج في موقع المتجر، نحسب نقرة واحدة، والمتجر يدفع سعرًا ثابتًا متفقًا عليه لكل نقرة (مثلًا 0.50 ريال). المتجر يستفيد لأننا نرسل له زوارًا يبحثون فعلًا عن المنتج ويقارنون السعر قبل الشراء.</p>
+
+  <h2>2. كيف تمر النقرة في نظامنا؟</h2>
+  <div class="flow">
+    <div><b>1</b>المستخدم يضغط "زيارة المتجر"</div>
+    <div><b>2</b>النقرة تمر عبر خادم دوابنو</div>
+    <div><b>3</b>نسجّل: المتجر، المنتج، الدولة، الوقت</div>
+    <div><b>4</b>ينتقل المستخدم فورًا لصفحة المنتج في المتجر</div>
+  </div>
+  <ul>
+    <li>لكل رابط رقم تتبع خاص بالشكل <span dir="ltr">doabno-sa-extra-iphone-17-pro</span> (الدولة، المتجر، المنتج)، فنعرف بالضبط من أين جاءت كل نقرة.</li>
+    <li>الخصوصية: لا نحفظ عنوان IP الحقيقي ولا هوية المستخدم. نحفظ فقط رمزًا مشفرًا يتغير يوميًا، يسمح لنا بمعرفة إذا كان نفس الزائر ضغط أكثر من مرة في نفس اليوم.</li>
+    <li>هذا يعمل في الموقع والتطبيق معًا، ويعمل اليوم فعليًا لكل أزرار "زيارة المتجر".</li>
+  </ul>
+
+  <h2>3. كيف نحسب الإيراد؟</h2>
+  <ul>
+    <li>في لوحة الإدارة نحدد <b>سعر النقرة لكل متجر</b> (بالريال).</li>
+    <li>الإيراد = عدد النقرات × سعر النقرة لذلك المتجر.</li>
+    <li>لوحة الإدارة تعرض النقرات والإيراد المتوقع لكل متجر ولكل منتج، مع تقارير يومية وتصدير CSV.</li>
+    <li>عند الفوترة نحسب النقرات الفريدة فقط (نقرة واحدة لكل زائر لكل متجر في اليوم)، حتى لا يُطالَب المتجر بنقرات مكررة. هذه القاعدة نتفق عليها مع كل متجر.</li>
+  </ul>
+  <table>
+    <tr><th>مثال</th><th>النقرات في الشهر</th><th>سعر النقرة</th><th>الإيراد</th></tr>
+    <tr><td>متجر إلكترونيات</td><td>5,000</td><td>0.50 ريال</td><td>2,500 ريال</td></tr>
+    <tr><td>متجر عطور</td><td>2,000</td><td>0.30 ريال</td><td>600 ريال</td></tr>
+  </table>
+  <p class="src">الأرقام مثال توضيحي فقط، وسعر النقرة الفعلي يُحدد في الاتفاق مع كل متجر.</p>
+
+  <h2>4. كيف نحصّل المبلغ؟</h2>
+  <table>
+    <tr><th>الطريقة</th><th>كيف تعمل</th><th>هل تنفع للسعودية والخليج؟</th></tr>
+    <tr><td><b>اتفاق مباشر مع المتجر</b></td><td>نتفق مع المتجر على سعر النقرة، ونرسل له كل شهر تقرير النقرات من لوحة الإدارة، ثم نصدر فاتورة.</td><td class="ok">نعم، هذا هو الطريق الرئيسي للسعودية والخليج.</td></tr>
+    <tr><td><b>Kelkoo</b></td><td>شبكة تدفع للمواقع عن كل نقرة على عروض المتاجر لديها (حوالي 39 دولة، الدفع خلال 60 يومًا). التسجيل عن طريق مدير حساب.</td><td class="no">لا: دول الخليج غير مدرجة في تغطيتهم المعلنة. تنفع لسوقي بريطانيا وأمريكا.</td></tr>
+    <tr><td><b>Google Shopping (برنامج CSS)</b></td><td>موقع المقارنة يصبح "شريك تسوّق" لدى Google ويعرض إعلانات المتاجر في Google Shopping، والمتجر يدفع عن كل نقرة.</td><td class="no">لا: البرنامج يعمل في أوروبا وبريطانيا وسويسرا فقط. ينفع لسوق بريطانيا فقط.</td></tr>
+    <tr><td><b>PriceRunner</b></td><td>موقع مقارنة أسعار (الدول الإسكندنافية وبريطانيا) يأخذ من المتاجر مبلغًا عن كل نقرة. هو نفس نموذج دوابنو.</td><td class="no">لا يوجد برنامج عام يدفع لمواقع أخرى. نستخدمه كنموذج لطريقة تسعير النقرات مع المتاجر.</td></tr>
+  </table>
+
+  <h2>5. الفرق بين النقرة والعمولة</h2>
+  <table>
+    <tr><th></th><th>الدفع بالنقرة (CPC)</th><th>العمولة (أفلييت)</th></tr>
+    <tr><td>متى نربح؟</td><td>عند كل نقرة، حتى بدون شراء</td><td>فقط إذا اشترى المستخدم</td></tr>
+    <tr><td>المبلغ</td><td>صغير وثابت لكل نقرة</td><td>نسبة من قيمة الطلب (أكبر)</td></tr>
+    <tr><td>من أين؟</td><td>اتفاق مباشر مع المتجر غالبًا</td><td>أمازون، نون، Awin، CJ</td></tr>
+    <tr><td>هل يمكن الجمع بينهما؟</td><td colspan="2">نعم، المتجر قد يدفع بالنقرة أو بالعمولة أو الاثنين حسب الاتفاق.</td></tr>
+  </table>
+
+  <h2>6. الوضع الحالي</h2>
+  <table>
+    <tr><th>البند</th><th>الحالة</th></tr>
+    <tr><td>تسجيل كل نقرة في الموقع والتطبيق</td><td class="ok">جاهز ويعمل</td></tr>
+    <tr><td>تحديد سعر النقرة لكل متجر في لوحة الإدارة</td><td class="ok">جاهز</td></tr>
+    <tr><td>حساب الإيراد المتوقع وتقارير النقرات وتصدير CSV</td><td class="ok">جاهز</td></tr>
+    <tr><td>تقرير PDF شهري لكل متجر للفوترة</td><td class="no">لم يُبنَ بعد</td></tr>
+    <tr><td>اتفاق دفع بالنقرة مع أي متجر</td><td class="no">لا يوجد بعد، الإيراد صفر</td></tr>
+  </table>
+
+  <h2>7. الخطوات القادمة</h2>
+  <ol>
+    <li>نختار المتاجر الأولى للتواصل (مثلًا المتاجر التي تظهر أسعارها الآن: إكسترا، النهدي، ساكو).</li>
+    <li>نرسل لهم عرضًا: سعر النقرة المقترح، وطريقة حساب النقرات، وتقرير شهري.</li>
+    <li>بعد الموافقة نُدخل سعر النقرة في لوحة الإدارة، ونبدأ الفوترة الشهرية.</li>
+    <li>لسوقي بريطانيا وأمريكا لاحقًا: التقديم على Kelkoo، وبرنامج Google CSS لبريطانيا.</li>
+  </ol>
+
+  <p class="src">المصادر: kelkoogroup.com/en/for-publishers · support.google.com/merchants/answer/7524491 (متطلبات برنامج CSS) · pricerunner.se/info/merchant-terms · en.wikipedia.org/wiki/PriceRunner</p>
+</div>
+
+</body>
+</html>

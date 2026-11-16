@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>DOABNO: earning per click (CPC)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #0D2942; background: #fff; font-size: 13px; line-height: 1.75; }
+  .lang + .lang { page-break-before: always; }
+  h1 { margin: 0; font-size: 23px; }
+  .sub { margin: 2px 0 0; color: #5B6B7B; font-size: 12.5px; }
+  .bar { height: 4px; width: 64px; background: #FF7900; border-radius: 2px; margin: 10px 0 16px; }
+  h2 { margin: 18px 0 6px; font-size: 16px; color: #0D2942; border-inline-start: 4px solid #FF7900; padding-inline-start: 8px; }
+  p { margin: 4px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-inline-start: 20px; }
+  li { margin: 2px 0; }
+  .box { padding: 10px 14px; border-radius: 10px; background: #F3F6F9; margin: 10px 0; }
+  .box.orange { background: #FFF3E8; border: 1px solid #FFD3AD; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { padding: 7px 9px; border: 1px solid #DCE3EA; text-align: start; vertical-align: top; }
+  th { background: #0D2942; color: #fff; font-weight: 600; }
+  .ok { color: #1E7B4C; font-weight: 600; }
+  .no { color: #B23B1E; font-weight: 600; }
+  .flow { display: flex; gap: 6px; align-items: stretch; margin: 8px 0 12px; }
+  .flow div { flex: 1; padding: 8px; border-radius: 8px; background: #EEF3F8; text-align: center; font-size: 12px; }
+  .flow b { display: block; color: #FF7900; font-size: 15px; }
+  .src { font-size: 11px; color: #5B6B7B; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<div class="lang" lang="ar" dir="rtl">
+  <h1>الربح بالنقرات (CPC) في دوابنو</h1>
+  <p class="sub">شرح مبسّط وكيف يعمل في الموقع والتطبيق · 16 نوفمبر 2026</p>
+  <div class="bar"></div>
+
+  <div class="box orange"><b>باختصار:</b> المتجر يدفع لدوابنو مبلغًا صغيرًا عن كل زائر نرسله إلى موقعه عندما يضغط "زيارة المتجر"، حتى لو لم يشترِ. النظام جاهز ويسجّل كل نقرة، لكن <b>لا يوجد حتى الآن اتفاق دفع بالنقرة مع أي متجر أو شبكة، لذلك الإيراد الحالي صفر</b>.</div>
+
+  <h2>1. ما هو الربح بالنقرات؟</h2>
+  <p>هو اتفاق بين دوابنو والمتجر: كل مرة يضغط المستخدم على "زيارة المتجر" وينتقل إلى صفحة المنتج في موقع المتجر، نحسب نقرة واحدة، والمتجر يدفع سعرًا ثابتًا متفقًا عليه لكل نقرة (مثلًا 0.50 ريال). المتجر يستفيد لأننا نرسل له زوارًا يبحثون فعلًا عن المنتج ويقارنون السعر قبل الشراء.</p>
+
+  <h2>2. كيف تمر النقرة في نظامنا؟</h2>
+  <div class="flow">
+    <div><b>1</b>المستخدم يضغط "زيارة المتجر"</div>
+    <div><b>2</b>النقرة تمر عبر خادم دوابنو</div>
+    <div><b>3</b>نسجّل: المتجر، المنتج، الدولة، الوقت</div>
+    <div><b>4</b>ينتقل المستخدم فورًا لصفحة المنتج في المتجر</div>
+  </div>
+  <ul>
+    <li>لكل رابط رقم تتبع خاص بالشكل <span dir="ltr">doabno-sa-extra-iphone-17-pro</span> (الدولة، المتجر، المنتج)، فنعرف بالضبط من أين جاءت كل نقرة.</li>
+    <li>الخصوصية: لا نحفظ عنوان IP الحقيقي ولا هوية المستخدم. نحفظ فقط رمزًا مشفرًا يتغير يوميًا، يسمح لنا بمعرفة إذا كان نفس الزائر ضغط أكثر من مرة في نفس اليوم.</li>
+    <li>هذا يعمل في الموقع والتطبيق معًا، ويعمل اليوم فعليًا لكل أزرار "زيارة المتجر".</li>
+  </ul>
+
+  <h2>3. كيف نحسب الإيراد؟</h2>
+  <ul>
+    <li>في لوحة الإدارة نحدد <b>سعر النقرة لكل متجر</b> (بالريال).</li>
+    <li>الإيراد = عدد النقرات × سعر النقرة لذلك المتجر.</li>
+    <li>لوحة الإدارة تعرض النقرات والإيراد المتوقع لكل متجر ولكل منتج، مع تقارير يومية وتصدير CSV.</li>
+    <li>عند الفوترة نحسب النقرات الفريدة فقط (نقرة واحدة لكل زائر لكل متجر في اليوم)، حتى لا يُطالَب المتجر بنقرات مكررة. هذه القاعدة نتفق عليها مع كل متجر.</li>
+  </ul>
+  <table>
+    <tr><th>مثال</th><th>النقرات في الشهر</th><th>سعر النقرة</th><th>الإيراد</th></tr>
+    <tr><td>متجر إلكترونيات</td><td>5,000</td><td>0.50 ريال</td><td>2,500 ريال</td></tr>
+    <tr><td>متجر عطور</td><td>2,000</td><td>0.30 ريال</td><td>600 ريال</td></tr>
+  </table>
+  <p class="src">الأرقام مثال توضيحي فقط، وسعر النقرة الفعلي يُحدد في الاتفاق مع كل متجر.</p>
+
+  <h2>4. كيف نحصّل المبلغ؟</h2>
+  <table>
+    <tr><th>الطريقة</th><th>كيف تعمل</th><th>هل تنفع للسعودية والخليج؟</th></tr>
+    <tr><td><b>اتفاق مباشر مع المتجر</b></td><td>نتفق مع المتجر على سعر النقرة، ونرسل له كل شهر تقرير النقرات من لوحة الإدارة، ثم نصدر فاتورة.</td><td class="ok">نعم، هذا هو الطريق الرئيسي للسعودية والخليج.</td></tr>
+    <tr><td><b>Kelkoo</b></td><td>شبكة تدفع للمواقع عن كل نقرة على عروض المتاجر لديها (حوالي 39 دولة، الدفع خلال 60 يومًا). التسجيل عن طريق مدير حساب.</td><td class="no">لا: دول الخليج غير مدرجة في تغطيتهم المعلنة. تنفع لسوقي بريطانيا وأمريكا.</td></tr>
+    <tr><td><b>Google Shopping (برنامج CSS)</b></td><td>موقع المقارنة يصبح "شريك تسوّق" لدى Google ويعرض إعلانات المتاجر في Google Shopping، والمتجر يدفع عن كل نقرة.</td><td class="no">لا: البرنامج يعمل في أوروبا وبريطانيا وسويسرا فقط. ينفع لسوق بريطانيا فقط.</td></tr>
+    <tr><td><b>PriceRunner</b></td><td>موقع مقارنة أسعار (الدول الإسكندنافية وبريطانيا) يأخذ من المتاجر مبلغًا عن كل نقرة. هو نفس نموذج دوابنو.</td><td class="no">لا يوجد برنامج عام يدفع لمواقع أخرى. نستخدمه كنموذج لطريقة تسعير النقرات مع المتاجر.</td></tr>
+  </table>
+
+  <h2>5. الفرق بين النقرة والعمولة</h2>
+  <table>
+    <tr><th></th><th>الدفع بالنقرة (CPC)</th><th>العمولة (أفلييت)</th></tr>
+    <tr><td>متى نربح؟</td><td>عند كل نقرة، حتى بدون شراء</td><td>فقط إذا اشترى المستخدم</td></tr>
+    <tr><td>المبلغ</td><td>صغير وثابت لكل نقرة</td><td>نسبة من قيمة الطلب (أكبر)</td></tr>
+    <tr><td>من أين؟</td><td>اتفاق مباشر مع المتجر غالبًا</td><td>أمازون، نون، Awin، CJ</td></tr>
+    <tr><td>هل يمكن الجمع بينهما؟</td><td colspan="2">نعم، المتجر قد يدفع بالنقرة أو بالعمولة أو الاثنين حسب الاتفاق.</td></tr>
+  </table>
+
+  <h2>6. الوضع الحالي</h2>
+  <table>
+    <tr><th>البند</th><th>الحالة</th></tr>
+    <tr><td>تسجيل كل نقرة في الموقع والتطبيق</td><td class="ok">جاهز ويعمل</td></tr>
+    <tr><td>تحديد سعر النقرة لكل متجر في لوحة الإدارة</td><td class="ok">جاهز</td></tr>
+    <tr><td>حساب الإيراد المتوقع وتقارير النقرات وتصدير CSV</td><td class="ok">جاهز</td></tr>
+    <tr><td>تقرير PDF شهري لكل متجر للفوترة</td><td class="no">لم يُبنَ بعد</td></tr>
+    <tr><td>اتفاق دفع بالنقرة مع أي متجر</td><td class="no">لا يوجد بعد، الإيراد صفر</td></tr>
+  </table>
+
+  <h2>7. الخطوات القادمة</h2>
+  <ol>
+    <li>نختار المتاجر الأولى للتواصل (مثلًا المتاجر التي تظهر أسعارها الآن: إكسترا، النهدي، ساكو).</li>
+    <li>نرسل لهم عرضًا: سعر النقرة المقترح، وطريقة حساب النقرات، وتقرير شهري.</li>
+    <li>بعد الموافقة نُدخل سعر النقرة في لوحة الإدارة، ونبدأ الفوترة الشهرية.</li>
+    <li>لسوقي بريطانيا وأمريكا لاحقًا: التقديم على Kelkoo، وبرنامج Google CSS لبريطانيا.</li>
+  </ol>
+
+  <p class="src">المصادر: kelkoogroup.com/en/for-publishers · support.google.com/merchants/answer/7524491 (متطلبات برنامج CSS) · pricerunner.se/info/merchant-terms · en.wikipedia.org/wiki/PriceRunner</p>
+</div>
+
+<div class="lang" lang="en" dir="ltr">
+  <h1>Earning per click (CPC) in DOABNO</h1>
+  <p class="sub">A simple explanation and how it works in the website and app · 16 November 2026</p>
+  <div class="bar"></div>
+
+  <div class="box orange"><b>In short:</b> a store pays DOABNO a small amount for every visitor we send to its website when they tap "Visit store", even if they don't buy. The system is ready and records every click, but <b>there is no pay-per-click agreement with any store or network yet, so revenue today is zero</b>.</div>
+
+  <h2>1. What is earning per click?</h2>
+  <p>It is an agreement between DOABNO and a store: each time a user taps "Visit store" and goes to the product page on the store's website, we count one click, and the store pays a fixed, agreed price per click (for example SAR 0.50). The store benefits because we send it visitors who are actively looking for the product and comparing prices before buying.</p>
+
+  <h2>2. How a click passes through our system</h2>
+  <div class="flow">
+    <div><b>1</b>The user taps "Visit store"</div>
+    <div><b>2</b>The click goes through the DOABNO server</div>
+    <div><b>3</b>We record the store, product, country and time</div>
+    <div><b>4</b>The user lands on the store's product page straight away</div>
+  </div>
+  <ul>
+    <li>Every link has its own tracking code, such as <span>doabno-sa-extra-iphone-17-pro</span> (country, store, product), so we know exactly where each click came from.</li>
+    <li>Privacy: we never store the real IP address or who the user is. We keep only a scrambled code that changes every day, which tells us whether the same visitor clicked more than once that day.</li>
+    <li>This works in both the website and the app, and it is already running today for every "Visit store" button.</li>
+  </ul>
+
+  <h2>3. How revenue is calculated</h2>
+  <ul>
+    <li>In the admin we set a <b>price per click for each store</b> (in SAR).</li>
+    <li>Revenue = number of clicks × that store's price per click.</li>
+    <li>The admin shows clicks and expected revenue per store and per product, with daily reports and CSV export.</li>
+    <li>For billing we count unique clicks only (one click per visitor per store per day), so a store is not charged for repeat clicks. This rule is agreed with each store.</li>
+  </ul>
+  <table>
+    <tr><th>Example</th><th>Clicks per month</th><th>Price per click</th><th>Revenue</th></tr>
+    <tr><td>Electronics store</td><td>5,000</td><td>SAR 0.50</td><td>SAR 2,500</td></tr>
+    <tr><td>Fragrance store</td><td>2,000</td><td>SAR 0.30</td><td>SAR 600</td></tr>
+  </table>
+  <p class="src">Illustrative numbers only. The real price per click is set in the agreement with each store.</p>
+
+  <h2>4. How we get paid</h2>
+  <table>
+    <tr><th>Method</th><th>How it works</th><th>Works for Saudi Arabia and the Gulf?</th></tr>
+    <tr><td><b>Direct agreement with the store</b></td><td>We agree a price per click with the store, send it a monthly click report from the admin, then invoice it.</td><td class="ok">Yes. This is the main route for Saudi Arabia and the Gulf.</td></tr>
+    <tr><td><b>Kelkoo</b></td><td>A network that pays websites for every click on its retailers' offers (about 39 countries, paid within 60 days). Sign-up is through an account manager.</td><td class="no">No: the Gulf is not in its published coverage. Useful for the UK and US markets.</td></tr>
+    <tr><td><b>Google Shopping (CSS programme)</b></td><td>The comparison site becomes a Google "Comparison Shopping Service" and places retailers' ads in Google Shopping; the retailer pays per click.</td><td class="no">No: the programme runs only in Europe, the UK and Switzerland. Useful for the UK market only.</td></tr>
+    <tr><td><b>PriceRunner</b></td><td>A price comparison site (Nordics and UK) that charges retailers per click. It is the same model as DOABNO.</td><td class="no">It has no public programme that pays other websites. We use it as a model for pricing clicks with stores.</td></tr>
+  </table>
+
+  <h2>5. Per click versus commission</h2>
+  <table>
+    <tr><th></th><th>Pay per click (CPC)</th><th>Commission (affiliate)</th></tr>
+    <tr><td>When do we earn?</td><td>On every click, even without a purchase</td><td>Only if the user buys</td></tr>
+    <tr><td>Amount</td><td>Small, fixed per click</td><td>A percentage of the order (larger)</td></tr>
+    <tr><td>From whom?</td><td>Usually a direct agreement with the store</td><td>Amazon, noon, Awin, CJ</td></tr>
+    <tr><td>Can both apply?</td><td colspan="2">Yes. A store can pay per click, by commission, or both, depending on the agreement.</td></tr>
+  </table>
+
+  <h2>6. Where things stand</h2>
+  <table>
+    <tr><th>Item</th><th>Status</th></tr>
+    <tr><td>Recording every click in the website and app</td><td class="ok">Built and running</td></tr>
+    <tr><td>Setting a price per click for each store in the admin</td><td class="ok">Built</td></tr>
+    <tr><td>Expected revenue, click reports and CSV export</td><td class="ok">Built</td></tr>
+    <tr><td>Monthly PDF report per store for invoicing</td><td class="no">Not built yet</td></tr>
+    <tr><td>A pay-per-click agreement with any store</td><td class="no">None yet; revenue is zero</td></tr>
+  </table>
+
+  <h2>7. Next steps</h2>
+  <ol>
+    <li>Choose the first stores to approach (for example the ones whose prices already show: eXtra, Nahdi, Saco).</li>
+    <li>Send them an offer: the proposed price per click, how clicks are counted, and the monthly report.</li>
+    <li>Once they agree, enter the price per click in the admin and start monthly invoicing.</li>
+    <li>Later, for the UK and US markets: apply to Kelkoo, and to Google's CSS programme for the UK.</li>
+  </ol>
+
+  <p class="src">Sources: kelkoogroup.com/en/for-publishers · support.google.com/merchants/answer/7524491 (CSS programme requirements) · pricerunner.se/info/merchant-terms · en.wikipedia.org/wiki/PriceRunner</p>
+</div>
+
+</body>
+</html>
