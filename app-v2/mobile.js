@@ -731,6 +731,12 @@
     const offersHtml = offers.length
       ? (bestOffer ? offerRow(bestOffer, true) + (others.length ? '<p class="sub-label">' + t('p.others') + '</p>' : '') : '') + others.map(o => offerRow(o, false)).join('')
       : '<p class="card-empty">' + t('o.none') + '</p>';
+    // "Check price on Amazon.sa": Saudi market only, when Amazon.sa has no priced offer. Amazon prices may not be shown until the Creators
+    // API is open, so this is a search link with our Associate tag (the go function logs the click and redirects).
+    const amzHtml = state.market === 'sa' && !s.offers.some(o => o.store && o.store.id === 'amazon-sa')
+      ? '<div class="orow amz-row">' + storeLogo({ id: 'amazon-sa', name: 'Amazon.sa', color: '#232F3E' }) + '<div class="orow-main"><p class="orow-store">' + t('amz.t') + '</p><p class="orow-sub">' + t('amz.s') + '</p></div>' +
+        '<div class="orow-side"><button type="button" class="btn-visit" data-amz="' + esc(p.id) + '">' + t('amz.b') + icon(ICONS.chevron, 14, 'flip') + '</button></div></div>'
+      : '';
     const bigStart = anim ? s.min * 1.04 : s.min;
     const html = '<div class="gallery"><div class="gallery-track" id="gallery">' + photos.map((_, i) => photo(p, 390, 312, i, i > 0)).join('') + '</div>' +
           (photos.length > 1 ? '<div class="dots" aria-hidden="true">' + photos.map((_, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div>' : '') + '</div>' +
@@ -746,6 +752,7 @@
         (s.count ? '<section class="block"><div class="block-head"><h2>' + t('p.compare', { n: tp('n.offers', s.count) }) + '</h2>' +
             '<button type="button" class="chip chip-sm' + (ui.freeOnly ? ' on' : '') + '" data-free-only aria-pressed="' + ui.freeOnly + '">' + icon(ICONS.truck, 14) + t('p.freeOnly') + '</button></div>' +
             '<div class="surface" id="offersBox">' + (ui.error ? errorState() : anim ? skRows(3) : offersHtml) + '</div>' +
+            (amzHtml ? '<div class="surface amz-surface">' + amzHtml + '</div>' : '') +
             '<p class="card-note">' + t('o.disclosure', { d: fmtDate(new Date(), { day: 'numeric', month: 'long', year: 'numeric' }) }) + '</p></section>' : '') +
         '<section class="block"><div class="block-head"><h2>' + t('p.history') + '</h2><div class="seg seg-sm" role="group" aria-label="' + t('p.history') + '">' +
           [30, 90].map(d => '<button type="button" data-days="' + d + '" aria-pressed="' + (ui.days === d) + '">' + t('h.' + d) + '</button>').join('') + '</div></div>' +
@@ -1229,7 +1236,7 @@
   }
 
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-back],[data-fav],[data-visit],[data-copy],[data-share],[data-sheet],[data-close-sheet],[data-scan-live],[data-scan-stop],[data-scan-code],[data-scan-hit],[data-filter-reset],[data-days],[data-free-only],' +
+    const el = e.target.closest('[data-back],[data-fav],[data-visit],[data-amz],[data-copy],[data-share],[data-sheet],[data-close-sheet],[data-scan-live],[data-scan-stop],[data-scan-code],[data-scan-hit],[data-filter-reset],[data-days],[data-free-only],' +
       '[data-deals-cat],[data-saved-tab],[data-unalert],[data-clear-searches],[data-clear-q],[data-retry],[data-simulate-error],[data-simulate-loading],[data-demo],[data-auth],[data-auth-swap],[data-account],[data-goto],[data-market],[data-lang],[data-start],[data-screen],.lang-toggle,#sheetBackdrop');
     if (!el) return;
     if (el.hasAttribute('data-back')) { if (navStack.length > 1) history.back(); else location.hash = parentOf(current.parts); }
@@ -1238,6 +1245,11 @@
     else if (el.hasAttribute('data-scan-stop')) stopCamera();
     else if (el.dataset.scanCode) { const i = $('#sheet input[name="code"]'); if (i) i.value = el.dataset.scanCode; scanByCode(el.dataset.scanCode); }
     else if (el.hasAttribute('data-scan-hit')) closeSheet();
+    else if (el.dataset.amz) {
+      const go = (window.DOABNO_CONFIG || {}).clickOutUrl, p = productById(el.dataset.amz), en = p ? p.en : '';
+      const q = p && p.brand && en.toLowerCase().indexOf(p.brand.toLowerCase()) !== 0 ? p.brand + ' ' + en : en;
+      window.open(go ? go.replace(/\/$/, '') + '?amz=' + encodeURIComponent(el.dataset.amz) : 'https://www.amazon.sa/s?k=' + encodeURIComponent(q) + '&tag=doabno-21', '_blank', 'noopener');
+    }
     else if (el.dataset.visit && el.dataset.url === '1' && (window.DOABNO_CONFIG || {}).clickOutUrl) {
       // The click function logs the click, then sends the visitor to the store.
       window.open(window.DOABNO_CONFIG.clickOutUrl.replace(/\/$/, '') + '?t=' + encodeURIComponent(el.dataset.visit), '_blank', 'noopener');

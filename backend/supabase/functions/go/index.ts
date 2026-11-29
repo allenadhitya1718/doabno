@@ -31,13 +31,44 @@ async function sha256Hex(text: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const visitorHash = (req: Request) => {
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  const day = new Date().toISOString().slice(0, 10);
+  return sha256Hex(`${Deno.env.get("CLICK_SALT") ?? ""}|${day}|${ip}|${req.headers.get("user-agent") ?? ""}`);
+};
+
+// "Check price on Amazon.sa": GET /functions/v1/go?amz=<product_id>. Until the Amazon Creators API is open we may not show Amazon
+// prices, so the product page offers a search link instead. Logs the click (store amazon-sa), then redirects to an Amazon.sa search
+// for the product, carrying our Associate tag. Any purchase in the next 24 hours earns commission.
+const PRODUCT_ID = /^[a-z0-9][a-z0-9-]{0,99}$/;
+export function amazonSearchUrl(brand: string, name: string): string {
+  const q = (name.toLowerCase().startsWith(brand.toLowerCase()) ? name : `${brand} ${name}`).replace(/\s+/g, " ").trim();
+  return withAffiliateTag(`https://www.amazon.sa/s?k=${encodeURIComponent(q)}`);
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
-  const t = new URL(req.url).searchParams.get("t") ?? "";
+  const params = new URL(req.url).searchParams;
+  const db = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+
+  const amz = params.get("amz");
+  if (amz !== null) {
+    if (!PRODUCT_ID.test(amz)) return new Response("Bad link", { status: 400 });
+    const client = db();
+    const { data: p } = await client.from("products").select("id, brand, name_en, status").eq("id", amz).maybeSingle();
+    if (!p || p.status !== "active") return home();
+    if (req.method === "GET") {
+      await client.from("clicks").insert({ tracking_id: `doabno-sa-amazon-sa-search-${p.id}`.slice(0, 120), product_id: p.id, store_id: "amazon-sa", market: "sa", visitor_hash: await visitorHash(req) })
+        .then(() => {}, () => {});
+    }
+    return new Response(null, { status: 302, headers: { Location: amazonSearchUrl(p.brand, p.name_en), "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+  }
+
+  const t = params.get("t") ?? "";
   if (!TRACKING.test(t) || t.length > 120) return new Response("Bad link", { status: 400 });
 
-  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  const { data: offer } = await db.from("offers")
+  const client = db();
+  const { data: offer } = await client.from("offers")
     .select("product_id, store_id, market, url, stores!inner(active), products!inner(status)")
     .eq("tracking_id", t).maybeSingle();
 
@@ -47,11 +78,8 @@ Deno.serve(async (req) => {
   if (!offer || !live || !target) return home();
 
   if (req.method === "GET") {
-    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
-    const day = new Date().toISOString().slice(0, 10);
-    const visitor = await sha256Hex(`${Deno.env.get("CLICK_SALT") ?? ""}|${day}|${ip}|${req.headers.get("user-agent") ?? ""}`);
     // A failed log must never block the shopper.
-    await db.from("clicks").insert({ tracking_id: t, product_id: offer.product_id, store_id: offer.store_id, market: offer.market, visitor_hash: visitor })
+    await client.from("clicks").insert({ tracking_id: t, product_id: offer.product_id, store_id: offer.store_id, market: offer.market, visitor_hash: await visitorHash(req) })
       .then(() => {}, () => {});
   }
   return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });

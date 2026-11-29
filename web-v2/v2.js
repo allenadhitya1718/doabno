@@ -61,7 +61,7 @@
       filters: 'Filters', fStore: 'Store', fBrand: 'Brand', fPrice: 'Total price', fOpts: 'Availability & delivery', min: 'Min', max: 'Max', fFree: 'Free delivery', fStock: 'In stock', clear: 'Clear all',
       showMore: 'Show more', none: 'No products found', noneD: 'Try a different spelling, remove a filter or browse categories.', home: 'Home',
       'p.bestTotal': 'Best total price', 'p.vs': '{x} below 30-day average', 'p.vsUp': '{x} above 30-day average', 'p.product': 'Product', 'p.delivery': 'Delivery', 'p.total': 'Total', free: 'Free',
-      'p.visit': 'Visit {s}', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
+      'p.visit': 'Visit {s}', 'amz.t': 'Also check Amazon.sa', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
       'p.compare': 'Compare stores', 'p.history': 'Price history', 'p.d30': '30 days', 'p.d90': '90 days', 'p.hi': 'Highest', 'p.cur': 'Current', 'p.lo': 'Lowest',
       'p.specs': 'Key features', 'p.reviews': '{n} reviews', 'th.store': 'Store', 'th.price': 'Price', 'th.ship': 'Delivery', 'th.total': 'Total', 'th.stock': 'Availability',
       inStock: 'In stock', outStock: 'Out of stock', days: '{a}–{b} days', visit: 'Visit store', promo: 'Code {c}', bestTag: 'Best price', dropTag: '↓ {n}%',
@@ -112,7 +112,7 @@
       filters: 'التصفية', fStore: 'المتجر', fBrand: 'الماركة', fPrice: 'السعر الإجمالي', fOpts: 'التوفر والتوصيل', min: 'الأدنى', max: 'الأعلى', fFree: 'توصيل مجاني', fStock: 'متوفر', clear: 'مسح الكل',
       showMore: 'عرض المزيد', none: 'لا توجد منتجات', noneD: 'جرّب كتابة مختلفة أو أزل أحد الفلاتر أو تصفح الأقسام.', home: 'الرئيسية',
       'p.bestTotal': 'أفضل سعر إجمالي', 'p.vs': 'أقل بـ {x} من متوسط 30 يومًا', 'p.vsUp': 'أعلى بـ {x} من متوسط 30 يومًا', 'p.product': 'المنتج', 'p.delivery': 'التوصيل', 'p.total': 'الإجمالي', free: 'مجاني',
-      'p.visit': 'زيارة {s}', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
+      'p.visit': 'زيارة {s}', 'amz.t': 'تحقق أيضًا من Amazon.sa', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
       'p.compare': 'قارن المتاجر', 'p.history': 'سجل الأسعار', 'p.d30': '30 يومًا', 'p.d90': '90 يومًا', 'p.hi': 'الأعلى', 'p.cur': 'الحالي', 'p.lo': 'الأدنى',
       'p.specs': 'أهم المزايا', 'p.reviews': '{n} تقييم', 'th.store': 'المتجر', 'th.price': 'السعر', 'th.ship': 'التوصيل', 'th.total': 'الإجمالي', 'th.stock': 'التوفر',
       inStock: 'متوفر', outStock: 'غير متوفر', days: '{a}–{b} أيام', visit: 'زيارة المتجر', promo: 'الكود {c}', bestTag: 'أفضل سعر', dropTag: '↓ {n}%',
@@ -207,6 +207,13 @@
   }
   const dot = (s, big) => logoBox(s.name, s.color || '#0D2942', DOMAINS[s.id], big);
   const brandLogo = b => logoBox(b, '#0D2942', BRAND_DOMAINS[b], true);
+  // "Check price on Amazon.sa": Saudi market only, and only when Amazon.sa has no priced offer for the product. Amazon prices may not be shown
+  // until the Creators API is open, so this is a search link carrying our Associate tag (the go function logs the click and redirects).
+  function amazonRow(it) {
+    if (market !== 'sa' || it.offers.some(o => o.store && o.store.id === 'amazon-sa')) return '';
+    return '<div class="amz-row">' + logoBox('Amazon.sa', '#232F3E', 'amazon.sa') + '<div class="amz-txt"><b>' + t('amz.t') + '</b><small>' + t('amz.s') + '</small></div>' +
+      '<button class="btn visit sm" type="button" data-amz="' + esc(it.p.id) + '">' + t('amz.b') + '</button></div>';
+  }
   function ago(m) { m = Math.max(0, Math.round(m)); if (m < 60) return t('ago.min', { n: m }); if (m < 1440) return t('ago.h', { n: Math.round(m / 60) }); const d = Math.round(m / 1440); return d <= 1 ? t('ago.d1') : t('ago.d', { n: d }); }
   function fresh(o) {
     const old = o.updatedMin > 50;
@@ -963,7 +970,7 @@
     return '<div class="page"><div class="wrap"><div class="crumbs"><a href="#/">' + t('home') + '</a> / ' + (c ? '<a href="#/c/' + c.id + '">' + esc(nm(c)) + '</a>' : '') + (sub ? ' / <a href="#/c/' + c.id + '/' + sub.id + '">' + esc(nm(sub)) + '</a>' : '') + '</div>' +
       '<div class="phead"><div class="im">' + thumb(p, 140, 140) + '</div><div><h1 dir="auto">' + esc(nm(p)) + '</h1><div class="pmeta"><span>' + esc(p.brand) + '</span>' + (p.rating != null ? '<span><span class="stars" aria-hidden="true">★</span> <b>' + p.rating + '</b> · ' + t('p.reviews', { n: p.reviews.toLocaleString('en-US') }) + '</span>' : '') + '<span>' + storesLabel(it.n) + '</span></div></div></div>' +
       '<div class="pgrid"><div>' +
-      '<section class="card"><h2>' + t('p.compare') + '</h2><table class="otable"><thead><tr><th>' + t('th.store') + '</th><th class="num">' + t('th.price') + '</th><th class="num">' + t('th.ship') + '</th><th class="num">' + t('th.total') + '</th><th>' + t('th.stock') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></section>' +
+      '<section class="card"><h2>' + t('p.compare') + '</h2><table class="otable"><thead><tr><th>' + t('th.store') + '</th><th class="num">' + t('th.price') + '</th><th class="num">' + t('th.ship') + '</th><th class="num">' + t('th.total') + '</th><th>' + t('th.stock') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' + amazonRow(it) + '</section>' +
       '<section class="card"><h2>' + t('p.history') + '</h2><div class="ptabs"><button class="btn ghost sm" type="button" data-days="30" aria-pressed="true">' + t('p.d30') + '</button><button class="btn ghost sm" type="button" data-days="90" aria-pressed="false">' + t('p.d90') + '</button></div><div id="hist"></div></section>' +
       '<section class="card"><h2>' + t('p.specs') + '</h2><ul class="specs">' + nm(p.specs).map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' + similarHtml(it) + '</div>' +
       '<aside><div class="card best-card"><div class="lbl">' + t('p.bestTotal') + '</div><div class="big">' + money(b.total) + '</div>' +
@@ -1344,6 +1351,13 @@
     document.addEventListener('click', async e => {
       const so = e.target.closest('[data-oauth]');
       if (so) { location.href = ACC.oauthUrl(so.dataset.oauth); return; }
+      const az = e.target.closest('[data-amz]');
+      if (az) {
+        const go = (window.DOABNO_CONFIG || {}).clickOutUrl, p = byId(az.dataset.amz);
+        const en = p ? p.p.en || nm(p.p) : '', q = p && p.p.brand && en.toLowerCase().indexOf(p.p.brand.toLowerCase()) !== 0 ? p.p.brand + ' ' + en : en;
+        window.open(go ? go.replace(/\/$/, '') + '?amz=' + encodeURIComponent(az.dataset.amz) : 'https://www.amazon.sa/s?k=' + encodeURIComponent(q) + '&tag=doabno-21', '_blank', 'noopener');
+        return;
+      }
       const v = e.target.closest('[data-visit]');
       if (v) {
         // With the click function configured and a store link on the offer: log the click and go to the store. Otherwise the demo message.

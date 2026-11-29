@@ -289,6 +289,11 @@ html[lang="ar"] .best-card .lbl { letter-spacing: 0; }
 html[lang="ar"] .otable th { letter-spacing: 0; }
 .otable td { padding: 14px 10px; border-top: 1px solid var(--line-2); vertical-align: middle; }
 .otable tr.best td { background: var(--green-wash); }
+.amz-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 10px; border-top: 1px solid var(--line-2); }
+.amz-row .amz-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.amz-row .amz-txt small { color: var(--muted); font-size: 12.5px; }
+.amz-row .btn { flex-shrink: 0; }
+@media (max-width: 560px) { .amz-row { flex-wrap: wrap; } .amz-row .btn { width: 100%; } }
 .otable tr.best td:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; }
 .otable tr.best td:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; }
 .otable .store { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); }
