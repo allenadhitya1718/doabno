@@ -875,13 +875,13 @@
   }
 
   function storeForm(id) {
-    const s = id ? storeById(id) : { name: '', market: state.market === 'all' ? 'sa' : state.market, cats: ['electronics'], color: '#0E2A47', cpc: 0.35, active: true };
+    const s = id ? storeById(id) : { name: '', market: state.market === 'all' ? 'sa' : state.market, cats: ['electronics'], color: '#0E2A47', cpc: 0, active: true };
     openDrawer(t(id ? 'stores.edit' : 'stores.add'),
       '<form id="storeForm" data-id="' + (id || '') + '" class="form-stack">' +
       '<label class="field"><span>' + t('field.storeName') + '</span><input name="name" required value="' + esc(s.name) + '"></label>' +
       '<label class="field"><span>' + t('field.market') + '</span><select name="market"' + (id ? ' disabled' : '') + '>' + selectOpts(MARKETS.map(m => [m, t('market.' + m)]), s.market) + '</select></label>' +
       '<fieldset class="field"><legend>' + t('col.categories') + '</legend><div class="checks">' + D.CATEGORIES.map(c => '<label class="check"><input type="checkbox" name="cats" value="' + c.id + '"' + (s.cats.includes(c.id) ? ' checked' : '') + '><span>' + esc(L(c)) + '</span></label>').join('') + '</div></fieldset>' +
-      '<label class="field"><span>' + t('field.cpc') + '</span><input name="cpc" type="number" min="0.01" step="0.01" required value="' + s.cpc + '"><small class="hint">' + t('field.cpcHint') + '</small></label>' +
+      '<label class="field"><span>' + t('field.cpc') + '</span><input name="cpc" type="number" min="0" step="0.01" required value="' + s.cpc + '"><small class="hint">' + t('field.cpcHint') + '</small></label>' +
       '<label class="field"><span>' + t('field.color') + '</span><input name="color" type="color" value="' + esc(s.color) + '"></label>' +
       '<label class="check"><input type="checkbox" name="active"' + (s.active !== false ? ' checked' : '') + '><span>' + t('field.storeActive') + '</span></label>' +
       '<p class="hint">' + t('stores.pauseHint') + '</p></form>', 'storeForm');
@@ -900,7 +900,7 @@
     const name = String(fd.get('name')).trim();
     const cats = fd.getAll('cats');
     const cpc = Math.round(parseFloat(fd.get('cpc')) * 100) / 100;
-    if (!name || !cats.length || !(cpc > 0)) { toast(t('form.required')); return; }
+    if (!name || !cats.length || !(cpc >= 0)) { toast(t('form.required')); return; }
     const id = form.dataset.id;
     if (id) {
       const s = storeById(id);
