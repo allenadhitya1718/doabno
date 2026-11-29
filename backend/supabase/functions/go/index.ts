@@ -8,6 +8,21 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const TRACKING = /^doabno-[a-z]{2}-[a-z0-9-]+-[a-z0-9-]+$/;
 const SITE = Deno.env.get("SITE_URL") ?? "";
+// Affiliate tags added to every click-out for these store hosts (public values, not secrets). Any tag already on the link is replaced.
+// Amazon.sa Associate ID doabno-21 (signed up 2026-11-29). Add amazon.ae / .com / .co.uk tags here once those accounts exist.
+const AFFILIATE_TAGS: Record<string, { param: string; value: string }> = {
+  "amazon.sa": { param: "tag", value: Deno.env.get("AMAZON_TAG_SA") || "doabno-21" },
+};
+export function withAffiliateTag(link: string): string {
+  try {
+    const u = new URL(link);
+    const host = u.hostname.toLowerCase().replace(/^(www|m|smile)\./, "");
+    const tag = AFFILIATE_TAGS[host];
+    if (!tag) return link;
+    u.searchParams.set(tag.param, tag.value);
+    return u.toString();
+  } catch { return link; }
+}
 // Response.redirect needs a full address; until SITE_URL is set, unknown links get a plain 404 instead of crashing.
 const home = () => /^https?:\/\//i.test(SITE) ? Response.redirect(SITE, 302) : new Response("Link not available", { status: 404 });
 
@@ -27,7 +42,7 @@ Deno.serve(async (req) => {
     .eq("tracking_id", t).maybeSingle();
 
   // Unknown, paused, hidden or link-less offers go to the site instead of a dead end; nothing is logged for them.
-  const target = offer?.url && /^https?:\/\//i.test(offer.url) ? offer.url : null;
+  const target = offer?.url && /^https?:\/\//i.test(offer.url) ? withAffiliateTag(offer.url) : null;
   const live = offer && (offer as any).stores?.active && (offer as any).products?.status === "active";
   if (!offer || !live || !target) return home();
 
