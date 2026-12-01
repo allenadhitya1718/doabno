@@ -37,7 +37,7 @@ window.I18N = {
     'recent.title': 'Recently viewed', 'recent.clear': 'Clear',
     seeAll: 'See all', from: 'from', 'rail.prev': 'Previous', 'rail.next': 'Next',
 
-    'offer.visit': 'Visit store', 'amz.t': 'Also check Amazon.sa', 'amz.s': 'Amazon prices are not shown here', 'amz.b': 'Check price', 'offer.compare': 'Compare {n}', 'offer.details': 'View details',
+    'offer.visit': 'Visit store', 'amz.t': 'Also check {s}', 'amz.s': 'Amazon prices are not shown here', 'amz.b': 'Check price', 'offer.compare': 'Compare {n}', 'offer.details': 'View details',
     'offer.delivery': 'Delivery: {p}', 'offer.promo': 'Promo code',
 
     'cat.browse': 'Browse {c} by category', 'cat.seeAll': 'See all {n}',
@@ -146,7 +146,7 @@ window.I18N = {
     'recent.title': 'شاهدتها مؤخرًا', 'recent.clear': 'مسح',
     seeAll: 'عرض الكل', from: 'ابتداءً من', 'rail.prev': 'السابق', 'rail.next': 'التالي',
 
-    'offer.visit': 'زيارة المتجر', 'amz.t': 'تحقق أيضًا من Amazon.sa', 'amz.s': 'لا نعرض أسعار أمازون هنا', 'amz.b': 'شاهد السعر', 'offer.compare': 'قارن {n}', 'offer.details': 'عرض التفاصيل',
+    'offer.visit': 'زيارة المتجر', 'amz.t': 'تحقق أيضًا من {s}', 'amz.s': 'لا نعرض أسعار أمازون هنا', 'amz.b': 'شاهد السعر', 'offer.compare': 'قارن {n}', 'offer.details': 'عرض التفاصيل',
     'offer.delivery': 'التوصيل: {p}', 'offer.promo': 'كود خصم',
 
     'cat.browse': 'تصفح {c} حسب الفئة', 'cat.seeAll': 'عرض كل {n}',

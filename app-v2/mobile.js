@@ -214,6 +214,8 @@
 
   // ---------- catalog ----------
   const productById = id => D.PRODUCTS.find(p => p.id === id);
+  // Amazon Associates accounts per market, for the "Check price on Amazon" search button.
+  const AMZ = { sa: { id: 'amazon-sa', name: 'Amazon.sa', host: 'www.amazon.sa', tag: 'doabno-21' }, us: { id: 'amazon-us', name: 'Amazon.com', host: 'www.amazon.com', tag: 'doabno-20' }, uk: { id: 'amazon-uk', name: 'Amazon.co.uk', host: 'www.amazon.co.uk', tag: 'doabno07-21' } };
   const catById = id => D.CATEGORIES.find(c => c.id === id);
   const subById = (c, id) => c && c.subs.find(s => s.id === id);
   const offerCache = {};
@@ -733,8 +735,9 @@
       : '<p class="card-empty">' + t('o.none') + '</p>';
     // "Check price on Amazon.sa": Saudi market only, when Amazon.sa has no priced offer. Amazon prices may not be shown until the Creators
     // API is open, so this is a search link with our Associate tag (the go function logs the click and redirects).
-    const amzHtml = state.market === 'sa' && !s.offers.some(o => o.store && o.store.id === 'amazon-sa')
-      ? '<div class="orow amz-row">' + storeLogo({ id: 'amazon-sa', name: 'Amazon.sa', color: '#232F3E' }) + '<div class="orow-main"><p class="orow-store">' + t('amz.t') + '</p><p class="orow-sub">' + t('amz.s') + '</p></div>' +
+    const amz = AMZ[state.market];
+    const amzHtml = amz && !s.offers.some(o => o.store && o.store.id === amz.id)
+      ? '<div class="orow amz-row">' + storeLogo({ id: amz.id, name: amz.name, color: '#232F3E' }) + '<div class="orow-main"><p class="orow-store">' + t('amz.t', { s: amz.name }) + '</p><p class="orow-sub">' + t('amz.s') + '</p></div>' +
         '<div class="orow-side"><button type="button" class="btn-visit" data-amz="' + esc(p.id) + '">' + t('amz.b') + icon(ICONS.chevron, 14, 'flip') + '</button></div></div>'
       : '';
     const bigStart = anim ? s.min * 1.04 : s.min;
@@ -1248,7 +1251,8 @@
     else if (el.dataset.amz) {
       const go = (window.DOABNO_CONFIG || {}).clickOutUrl, p = productById(el.dataset.amz), en = p ? p.en : '';
       const q = p && p.brand && en.toLowerCase().indexOf(p.brand.toLowerCase()) !== 0 ? p.brand + ' ' + en : en;
-      window.open(go ? go.replace(/\/$/, '') + '?amz=' + encodeURIComponent(el.dataset.amz) : 'https://www.amazon.sa/s?k=' + encodeURIComponent(q) + '&tag=doabno-21', '_blank', 'noopener');
+      const a = AMZ[state.market] || AMZ.sa;
+      window.open(go ? go.replace(/\/$/, '') + '?amz=' + encodeURIComponent(el.dataset.amz) + '&m=' + (AMZ[state.market] ? state.market : 'sa') : 'https://' + a.host + '/s?k=' + encodeURIComponent(q) + '&tag=' + a.tag, '_blank', 'noopener');
     }
     else if (el.dataset.visit && el.dataset.url === '1' && (window.DOABNO_CONFIG || {}).clickOutUrl) {
       // The click function logs the click, then sends the visitor to the store.

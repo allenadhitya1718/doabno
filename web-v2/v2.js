@@ -61,7 +61,7 @@
       filters: 'Filters', fStore: 'Store', fBrand: 'Brand', fPrice: 'Total price', fOpts: 'Availability & delivery', min: 'Min', max: 'Max', fFree: 'Free delivery', fStock: 'In stock', clear: 'Clear all',
       showMore: 'Show more', none: 'No products found', noneD: 'Try a different spelling, remove a filter or browse categories.', home: 'Home',
       'p.bestTotal': 'Best total price', 'p.vs': '{x} below 30-day average', 'p.vsUp': '{x} above 30-day average', 'p.product': 'Product', 'p.delivery': 'Delivery', 'p.total': 'Total', free: 'Free',
-      'p.visit': 'Visit {s}', 'amz.t': 'Also check Amazon.sa', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
+      'p.visit': 'Visit {s}', 'amz.t': 'Also check {s}', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
       'p.compare': 'Compare stores', 'p.history': 'Price history', 'p.d30': '30 days', 'p.d90': '90 days', 'p.hi': 'Highest', 'p.cur': 'Current', 'p.lo': 'Lowest',
       'p.specs': 'Key features', 'p.reviews': '{n} reviews', 'th.store': 'Store', 'th.price': 'Price', 'th.ship': 'Delivery', 'th.total': 'Total', 'th.stock': 'Availability',
       inStock: 'In stock', outStock: 'Out of stock', days: '{a}–{b} days', visit: 'Visit store', promo: 'Code {c}', bestTag: 'Best price', dropTag: '↓ {n}%',
@@ -112,7 +112,7 @@
       filters: 'التصفية', fStore: 'المتجر', fBrand: 'الماركة', fPrice: 'السعر الإجمالي', fOpts: 'التوفر والتوصيل', min: 'الأدنى', max: 'الأعلى', fFree: 'توصيل مجاني', fStock: 'متوفر', clear: 'مسح الكل',
       showMore: 'عرض المزيد', none: 'لا توجد منتجات', noneD: 'جرّب كتابة مختلفة أو أزل أحد الفلاتر أو تصفح الأقسام.', home: 'الرئيسية',
       'p.bestTotal': 'أفضل سعر إجمالي', 'p.vs': 'أقل بـ {x} من متوسط 30 يومًا', 'p.vsUp': 'أعلى بـ {x} من متوسط 30 يومًا', 'p.product': 'المنتج', 'p.delivery': 'التوصيل', 'p.total': 'الإجمالي', free: 'مجاني',
-      'p.visit': 'زيارة {s}', 'amz.t': 'تحقق أيضًا من Amazon.sa', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
+      'p.visit': 'زيارة {s}', 'amz.t': 'تحقق أيضًا من {s}', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
       'p.compare': 'قارن المتاجر', 'p.history': 'سجل الأسعار', 'p.d30': '30 يومًا', 'p.d90': '90 يومًا', 'p.hi': 'الأعلى', 'p.cur': 'الحالي', 'p.lo': 'الأدنى',
       'p.specs': 'أهم المزايا', 'p.reviews': '{n} تقييم', 'th.store': 'المتجر', 'th.price': 'السعر', 'th.ship': 'التوصيل', 'th.total': 'الإجمالي', 'th.stock': 'التوفر',
       inStock: 'متوفر', outStock: 'غير متوفر', days: '{a}–{b} أيام', visit: 'زيارة المتجر', promo: 'الكود {c}', bestTag: 'أفضل سعر', dropTag: '↓ {n}%',
@@ -209,9 +209,11 @@
   const brandLogo = b => logoBox(b, '#0D2942', BRAND_DOMAINS[b], true);
   // "Check price on Amazon.sa": Saudi market only, and only when Amazon.sa has no priced offer for the product. Amazon prices may not be shown
   // until the Creators API is open, so this is a search link carrying our Associate tag (the go function logs the click and redirects).
+  const AMZ = { sa: { id: 'amazon-sa', name: 'Amazon.sa', host: 'www.amazon.sa', tag: 'doabno-21' }, us: { id: 'amazon-us', name: 'Amazon.com', host: 'www.amazon.com', tag: 'doabno-20' }, uk: { id: 'amazon-uk', name: 'Amazon.co.uk', host: 'www.amazon.co.uk', tag: 'doabno07-21' } };
   function amazonRow(it) {
-    if (market !== 'sa' || it.offers.some(o => o.store && o.store.id === 'amazon-sa')) return '';
-    return '<div class="amz-row">' + logoBox('Amazon.sa', '#232F3E', 'amazon.sa') + '<div class="amz-txt"><b>' + t('amz.t') + '</b><small>' + t('amz.s') + '</small></div>' +
+    const a = AMZ[market];
+    if (!a || it.offers.some(o => o.store && o.store.id === a.id)) return '';
+    return '<div class="amz-row">' + logoBox(a.name, '#232F3E', a.host.replace(/^www\./, '')) + '<div class="amz-txt"><b>' + t('amz.t', { s: a.name }) + '</b><small>' + t('amz.s') + '</small></div>' +
       '<button class="btn visit sm" type="button" data-amz="' + esc(it.p.id) + '">' + t('amz.b') + '</button></div>';
   }
   function ago(m) { m = Math.max(0, Math.round(m)); if (m < 60) return t('ago.min', { n: m }); if (m < 1440) return t('ago.h', { n: Math.round(m / 60) }); const d = Math.round(m / 1440); return d <= 1 ? t('ago.d1') : t('ago.d', { n: d }); }
@@ -1355,7 +1357,8 @@
       if (az) {
         const go = (window.DOABNO_CONFIG || {}).clickOutUrl, p = byId(az.dataset.amz);
         const en = p ? p.p.en || nm(p.p) : '', q = p && p.p.brand && en.toLowerCase().indexOf(p.p.brand.toLowerCase()) !== 0 ? p.p.brand + ' ' + en : en;
-        window.open(go ? go.replace(/\/$/, '') + '?amz=' + encodeURIComponent(az.dataset.amz) : 'https://www.amazon.sa/s?k=' + encodeURIComponent(q) + '&tag=doabno-21', '_blank', 'noopener');
+        const a = AMZ[market] || AMZ.sa;
+        window.open(go ? go.replace(/\/$/, '') + '?amz=' + encodeURIComponent(az.dataset.amz) + '&m=' + (AMZ[market] ? market : 'sa') : 'https://' + a.host + '/s?k=' + encodeURIComponent(q) + '&tag=' + a.tag, '_blank', 'noopener');
         return;
       }
       const v = e.target.closest('[data-visit]');

@@ -9,9 +9,17 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 const TRACKING = /^doabno-[a-z]{2}-[a-z0-9-]+-[a-z0-9-]+$/;
 const SITE = Deno.env.get("SITE_URL") ?? "";
 // Affiliate tags added to every click-out for these store hosts (public values, not secrets). Any tag already on the link is replaced.
-// Amazon.sa Associate ID doabno-21 (signed up 2026-11-29). Add amazon.ae / .com / .co.uk tags here once those accounts exist.
+// Amazon Associate IDs (signed up 2026-11-29): Amazon.sa doabno-21, Amazon.com doabno-20, Amazon.co.uk doabno07-21.
 const AFFILIATE_TAGS: Record<string, { param: string; value: string }> = {
   "amazon.sa": { param: "tag", value: Deno.env.get("AMAZON_TAG_SA") || "doabno-21" },
+  "amazon.com": { param: "tag", value: Deno.env.get("AMAZON_TAG_US") || "doabno-20" },
+  "amazon.co.uk": { param: "tag", value: Deno.env.get("AMAZON_TAG_UK") || "doabno07-21" },
+};
+// Markets with an Amazon Associates account: the site's market code -> Amazon host and our store id for that Amazon.
+const AMAZON_MARKETS: Record<string, { host: string; store: string }> = {
+  sa: { host: "www.amazon.sa", store: "amazon-sa" },
+  us: { host: "www.amazon.com", store: "amazon-us" },
+  uk: { host: "www.amazon.co.uk", store: "amazon-uk" },
 };
 export function withAffiliateTag(link: string): string {
   try {
@@ -37,13 +45,15 @@ const visitorHash = (req: Request) => {
   return sha256Hex(`${Deno.env.get("CLICK_SALT") ?? ""}|${day}|${ip}|${req.headers.get("user-agent") ?? ""}`);
 };
 
-// "Check price on Amazon.sa": GET /functions/v1/go?amz=<product_id>. Until the Amazon Creators API is open we may not show Amazon
-// prices, so the product page offers a search link instead. Logs the click (store amazon-sa), then redirects to an Amazon.sa search
-// for the product, carrying our Associate tag. Any purchase in the next 24 hours earns commission.
+// "Check price on Amazon": GET /functions/v1/go?amz=<product_id>&m=<sa|us|uk> (m defaults to sa). Until the Amazon Creators API is
+// open we may not show Amazon prices, so the product page offers a search link instead. Logs the click (store amazon-<market>), then
+// redirects to an Amazon search for the product on that market's Amazon, carrying our Associate tag. Any purchase in the next 24 hours
+// earns commission.
 const PRODUCT_ID = /^[a-z0-9][a-z0-9-]{0,99}$/;
-export function amazonSearchUrl(brand: string, name: string): string {
+export function amazonSearchUrl(brand: string, name: string, market = "sa"): string {
+  const m = AMAZON_MARKETS[market] ?? AMAZON_MARKETS.sa;
   const q = (name.toLowerCase().startsWith(brand.toLowerCase()) ? name : `${brand} ${name}`).replace(/\s+/g, " ").trim();
-  return withAffiliateTag(`https://www.amazon.sa/s?k=${encodeURIComponent(q)}`);
+  return withAffiliateTag(`https://${m.host}/s?k=${encodeURIComponent(q)}`);
 }
 
 Deno.serve(async (req) => {
@@ -53,15 +63,17 @@ Deno.serve(async (req) => {
 
   const amz = params.get("amz");
   if (amz !== null) {
-    if (!PRODUCT_ID.test(amz)) return new Response("Bad link", { status: 400 });
+    const market = params.get("m") ?? "sa";
+    if (!PRODUCT_ID.test(amz) || !AMAZON_MARKETS[market]) return new Response("Bad link", { status: 400 });
+    const store = AMAZON_MARKETS[market].store;
     const client = db();
     const { data: p } = await client.from("products").select("id, brand, name_en, status").eq("id", amz).maybeSingle();
     if (!p || p.status !== "active") return home();
     if (req.method === "GET") {
-      await client.from("clicks").insert({ tracking_id: `doabno-sa-amazon-sa-search-${p.id}`.slice(0, 120), product_id: p.id, store_id: "amazon-sa", market: "sa", visitor_hash: await visitorHash(req) })
+      await client.from("clicks").insert({ tracking_id: `doabno-${market}-${store}-search-${p.id}`.slice(0, 120), product_id: p.id, store_id: store, market, visitor_hash: await visitorHash(req) })
         .then(() => {}, () => {});
     }
-    return new Response(null, { status: 302, headers: { Location: amazonSearchUrl(p.brand, p.name_en), "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+    return new Response(null, { status: 302, headers: { Location: amazonSearchUrl(p.brand, p.name_en, market), "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
   }
 
   const t = params.get("t") ?? "";
