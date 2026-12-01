@@ -14,7 +14,7 @@ Background: `docs/ARCHITECTURE.md` (how the pieces fit), `docs/API.md` (feed fie
 | Method | Use it when | What you need | How fresh |
 |---|---|---|---|
 | **A. Affiliate network feed** | The store is on Awin (includes ShareASale) or CJ | Network approval + the store's product feed address | Daily or hourly |
-| **B. Store's own affiliate program** | noon, Amazon | Program approval; for Amazon also API keys after 3 sales | Daily or hourly |
+| **B. Store's own affiliate program** | noon, Amazon | Program approval; for Amazon also API access after 10 sales in 30 days | Daily or hourly |
 | **C. Direct feed from the store** | Store has no network (Jarir, eXtra, Saco, smaller shops) | An agreement and a feed file or address from the store | Daily or hourly |
 | **D. Store page reader** | Store gives nothing but its robots.txt allows product pages | A list of product page addresses | Daily, slow on purpose |
 
@@ -124,10 +124,10 @@ Items that are not in our catalogue are rejected as `no_match`. To add them: imp
 3. Profile: preferred store ID `doabno`; topics Electronics, Beauty, Home; how you drive traffic: "price comparison website and mobile app"; visitors: honest number.
 4. Read and accept the Operating Agreement, then tax and payment details (client data).
 5. **Within 180 days you need 3 qualifying sales** through your links, or the account closes. Share product links through the site's Visit store buttons; you may not buy through your own links.
-6. **Until API access:** use plain Associates links (SiteStripe on amazon.sa) for Amazon offers; do not scrape Amazon (it breaks their agreement and gets the account closed).
-7. **After 3 sales:** request Product Advertising API keys (Associates Central → Tools → Product Advertising API). Then for the developer:
+6. **Until API access:** do not show Amazon prices (the agreement only allows prices that come from the API and are refreshed every 24 hours). The site shows a "Check price on Amazon" search button with our tag instead (`go?amz=<product>&m=<sa|us|uk>`), and the required disclosure "As an Amazon Associate, DOABNO earns from qualifying purchases" is in the footer and on the disclaimer page. Do not scrape Amazon (it breaks their agreement and gets the account closed).
+7. **After 10 qualifying sales in any 30 days:** request access to the Creators API (it replaces the old Product Advertising API 5.0; Associates Central → Tools). Access stays on only while the account keeps 10 sales per 30 days. Then for the developer:
    - Save secrets `AMAZON_ACCESS_KEY`, `AMAZON_SECRET_KEY`, `AMAZON_PARTNER_TAG_SA` with `gh secret set ...`.
-   - Check `backend/importer/amazon.js` against Amazon's current API docs (it was written before we had keys and is not wired in).
+   - Check `backend/importer/amazon.js` against the Creators API docs (it was written for PA-API 5.0 before we had keys and is not wired in).
    - Add a table of ASINs per product (like `scrape_pages`), a feed format `amazon`, and wire it in `backend/importer/pipeline.js`.
    - Show Amazon prices with the "price as of" time (our "Checked N ago" line does this) and refresh at least every 24 hours, as Amazon requires.
 
