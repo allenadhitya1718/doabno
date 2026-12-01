@@ -61,7 +61,7 @@
       filters: 'Filters', fStore: 'Store', fBrand: 'Brand', fPrice: 'Total price', fOpts: 'Availability & delivery', min: 'Min', max: 'Max', fFree: 'Free delivery', fStock: 'In stock', clear: 'Clear all',
       showMore: 'Show more', none: 'No products found', noneD: 'Try a different spelling, remove a filter or browse categories.', home: 'Home',
       'p.bestTotal': 'Best total price', 'p.vs': '{x} below 30-day average', 'p.vsUp': '{x} above 30-day average', 'p.product': 'Product', 'p.delivery': 'Delivery', 'p.total': 'Total', free: 'Free',
-      'p.visit': 'Visit {s}', 'mkt.empty.t': 'Stores in {m} are on the way', 'mkt.empty.d': 'We are connecting stores in this country. Meanwhile, you can compare prices in Saudi Arabia.', 'mkt.empty.go': 'Show prices in Saudi Arabia', 'amz.t': 'Also check {s}', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
+      'p.visit': 'Visit {s}', 'mkt.empty.t': 'Stores in {m} are on the way', 'mkt.empty.d': 'We are connecting stores in this country. Meanwhile, you can compare prices in Saudi Arabia.', 'mkt.empty.go': 'Show prices in Saudi Arabia', 'amz.t': 'Also check {s}', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon. As an Amazon Associate, DOABNO earns from qualifying purchases.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
       'p.compare': 'Compare stores', 'p.history': 'Price history', 'p.d30': '30 days', 'p.d90': '90 days', 'p.hi': 'Highest', 'p.cur': 'Current', 'p.lo': 'Lowest',
       'p.specs': 'Key features', 'p.reviews': '{n} reviews', 'th.store': 'Store', 'th.price': 'Price', 'th.ship': 'Delivery', 'th.total': 'Total', 'th.stock': 'Availability',
       inStock: 'In stock', outStock: 'Out of stock', days: '{a}–{b} days', visit: 'Visit store', promo: 'Code {c}', bestTag: 'Best price', dropTag: '↓ {n}%',
@@ -69,8 +69,8 @@
       favsT: 'Saved products', favsE: 'Tap the heart on a product to save it here.', alertsT: 'Price alerts', alertsD: 'We would email you when the price falls below your target. Demo only: alerts are stored in this browser.',
       alertsE: 'No alerts yet. Open a product and tap “Set price alert”.', target: 'Alert below {x}', remove: 'Remove', now: 'Now {x}',
       'cookie.text': 'We use essential cookies to keep DOABNO working. Analytics cookies help us improve the experience.', 'cookie.ess': 'Essential only', 'cookie.all': 'Accept all',
-      redirect: 'Opening {s} through a tracked partner link… (demo)', noLink: 'The store link for {s} is not available yet.', 'foot.about': 'DOABNO compares prices across stores. We earn a commission when you visit a store through our links, at no extra cost to you.',
-      'foot.note': 'Prices and availability are collected from store feeds and may change. Always confirm on the store’s website. Prototype for design review: all data is demo data.',
+      redirect: 'Opening {s} through a tracked partner link… (demo)', noLink: 'The store link for {s} is not available yet.', 'foot.about': 'DOABNO compares prices across stores. We earn a commission when you visit a store through our links, at no extra cost to you. As an Amazon Associate, DOABNO earns from qualifying purchases.',
+      'foot.note': 'Prices and availability are collected from store feeds and may change. Always confirm on the store’s website.',
       siTitle: 'Sign in to DOABNO', siD: 'Demo only: any details work, nothing is sent.', email: 'Email', pass: 'Password', siGo: 'Sign in', siDone: 'Signed in (demo)'
     },
     ar: {
@@ -112,7 +112,7 @@
       filters: 'التصفية', fStore: 'المتجر', fBrand: 'الماركة', fPrice: 'السعر الإجمالي', fOpts: 'التوفر والتوصيل', min: 'الأدنى', max: 'الأعلى', fFree: 'توصيل مجاني', fStock: 'متوفر', clear: 'مسح الكل',
       showMore: 'عرض المزيد', none: 'لا توجد منتجات', noneD: 'جرّب كتابة مختلفة أو أزل أحد الفلاتر أو تصفح الأقسام.', home: 'الرئيسية',
       'p.bestTotal': 'أفضل سعر إجمالي', 'p.vs': 'أقل بـ {x} من متوسط 30 يومًا', 'p.vsUp': 'أعلى بـ {x} من متوسط 30 يومًا', 'p.product': 'المنتج', 'p.delivery': 'التوصيل', 'p.total': 'الإجمالي', free: 'مجاني',
-      'p.visit': 'زيارة {s}', 'mkt.empty.t': 'المتاجر في {m} قادمة قريبًا', 'mkt.empty.d': 'نعمل على ربط المتاجر في هذه الدولة. وحتى ذلك الحين يمكنك مقارنة الأسعار في السعودية.', 'mkt.empty.go': 'عرض الأسعار في السعودية', 'amz.t': 'تحقق أيضًا من {s}', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
+      'p.visit': 'زيارة {s}', 'mkt.empty.t': 'المتاجر في {m} قادمة قريبًا', 'mkt.empty.d': 'نعمل على ربط المتاجر في هذه الدولة. وحتى ذلك الحين يمكنك مقارنة الأسعار في السعودية.', 'mkt.empty.go': 'عرض الأسعار في السعودية', 'amz.t': 'تحقق أيضًا من {s}', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون. بصفتها شريكًا في برنامج Amazon Associates، تحصل دوابنو على عمولة من عمليات الشراء المؤهلة.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
       'p.compare': 'قارن المتاجر', 'p.history': 'سجل الأسعار', 'p.d30': '30 يومًا', 'p.d90': '90 يومًا', 'p.hi': 'الأعلى', 'p.cur': 'الحالي', 'p.lo': 'الأدنى',
       'p.specs': 'أهم المزايا', 'p.reviews': '{n} تقييم', 'th.store': 'المتجر', 'th.price': 'السعر', 'th.ship': 'التوصيل', 'th.total': 'الإجمالي', 'th.stock': 'التوفر',
       inStock: 'متوفر', outStock: 'غير متوفر', days: '{a}–{b} أيام', visit: 'زيارة المتجر', promo: 'الكود {c}', bestTag: 'أفضل سعر', dropTag: '↓ {n}%',
@@ -120,8 +120,8 @@
       favsT: 'المنتجات المحفوظة', favsE: 'اضغط على القلب في أي منتج لحفظه هنا.', alertsT: 'تنبيهات الأسعار', alertsD: 'سنرسل لك بريدًا عندما ينخفض السعر عن هدفك. نسخة تجريبية: التنبيهات محفوظة في هذا المتصفح.',
       alertsE: 'لا توجد تنبيهات بعد. افتح منتجًا واضغط «فعّل تنبيه السعر».', target: 'تنبيه عند أقل من {x}', remove: 'إزالة', now: 'الآن {x}',
       'cookie.text': 'نستخدم ملفات تعريف الارتباط الأساسية لتشغيل دوابنو، وملفات التحليلات تساعدنا على تحسين التجربة.', 'cookie.ess': 'الأساسية فقط', 'cookie.all': 'قبول الكل',
-      redirect: 'جارٍ فتح {s} عبر رابط شريك متتبَّع… (تجريبي)', noLink: 'رابط المتجر {s} غير متوفر بعد.', 'foot.about': 'دوابنو يقارن الأسعار بين المتاجر. نحصل على عمولة عند زيارتك لمتجر عبر روابطنا، دون أي تكلفة إضافية عليك.',
-      'foot.note': 'الأسعار والتوفر مأخوذة من خلاصات المتاجر وقد تتغير. تأكد دائمًا من موقع المتجر. نموذج أولي للمراجعة: جميع البيانات تجريبية.',
+      redirect: 'جارٍ فتح {s} عبر رابط شريك متتبَّع… (تجريبي)', noLink: 'رابط المتجر {s} غير متوفر بعد.', 'foot.about': 'دوابنو يقارن الأسعار بين المتاجر. نحصل على عمولة عند زيارتك لمتجر عبر روابطنا، دون أي تكلفة إضافية عليك. بصفتها شريكًا في برنامج Amazon Associates، تحصل دوابنو على عمولة من عمليات الشراء المؤهلة.',
+      'foot.note': 'الأسعار والتوفر مأخوذة من خلاصات المتاجر وقد تتغير. تأكد دائمًا من موقع المتجر.',
       siTitle: 'تسجيل الدخول إلى دوابنو', siD: 'نسخة تجريبية: أي بيانات تعمل ولا يُرسل شيء.', email: 'البريد الإلكتروني', pass: 'كلمة المرور', siGo: 'دخول', siDone: 'تم تسجيل الدخول (تجريبي)'
     }
   };
@@ -340,6 +340,7 @@
         ['Prices and availability', 'Prices, delivery costs, stock and promotions are supplied by stores and can change without notice. The price on the store’s website at the time of purchase is the price that applies. Differences may occur because of update delays, regional pricing, taxes, or errors in store data.'],
         ['Product information and reviews', 'Descriptions, images, ratings and specifications come from stores, manufacturers and public sources. We do not test products and do not guarantee that they are accurate or suitable for your needs.'],
         ['Commissions', 'DOABNO earns money through commissions and cost-per-click fees from some stores. Not every store is a partner, and we aim to show the best total price whether or not a store pays us. Sponsored placements are labelled.'],
+        ['Amazon Associates', 'As an Amazon Associate, DOABNO earns from qualifying purchases. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.'],
         ['Stores and third parties', 'Orders, payments, delivery, returns, warranties and customer service are the responsibility of the store you buy from. Please read its terms before you order. DOABNO is not a party to your purchase.'],
         ['Trademarks', 'All brand names, logos and product images belong to their owners. Their appearance on DOABNO does not imply endorsement or partnership.'],
         ['Availability of the service', 'We aim for continuous service but do not guarantee uninterrupted or error-free operation, including photo and barcode search and price alerts.']]],
@@ -348,6 +349,7 @@
         ['الأسعار والتوفر', 'تأتي الأسعار وتكاليف التوصيل والمخزون والعروض من المتاجر وقد تتغير دون إشعار. والسعر المعتمد هو السعر المعروض على موقع المتجر وقت الشراء. وقد تحدث فروق بسبب تأخر التحديث أو التسعير الإقليمي أو الضرائب أو أخطاء في بيانات المتجر.'],
         ['معلومات المنتجات والتقييمات', 'تأتي الأوصاف والصور والتقييمات والمواصفات من المتاجر والمصنّعين ومصادر عامة. نحن لا نختبر المنتجات ولا نضمن دقتها أو ملاءمتها لاحتياجاتك.'],
         ['العمولات', 'يكسب دوابنو من العمولات ورسوم النقرات من بعض المتاجر. ليس كل متجر شريكًا، ونهدف إلى عرض أفضل سعر إجمالي سواء دفع لنا المتجر أم لا. وتُوضَّح المواضع المدعومة.'],
+        ['برنامج Amazon Associates', 'بصفتها شريكًا في برنامج Amazon Associates، تحصل دوابنو على عمولة من عمليات الشراء المؤهلة. Amazon وشعار Amazon علامتان تجاريتان لشركة Amazon.com, Inc. أو الشركات التابعة لها.'],
         ['المتاجر والأطراف الثالثة', 'الطلبات والمدفوعات والتوصيل والإرجاع والضمان وخدمة العملاء مسؤولية المتجر الذي تشتري منه. يرجى قراءة شروطه قبل الطلب. دوابنو ليس طرفًا في عملية الشراء.'],
         ['العلامات التجارية', 'جميع أسماء العلامات والشعارات وصور المنتجات ملك لأصحابها، وظهورها في دوابنو لا يعني تأييدًا أو شراكة.'],
         ['توفر الخدمة', 'نسعى لتقديم خدمة متواصلة لكن لا نضمن تشغيلًا دون انقطاع أو أخطاء، بما في ذلك البحث بالصورة والباركود وتنبيهات الأسعار.']]]

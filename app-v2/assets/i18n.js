@@ -68,7 +68,7 @@ window.I18N = {
     'o.best': 'Best price', 'o.onlyStock': 'In stock only', 'o.freeShip': 'Free delivery only',
     'o.sortTotal': 'Total price', 'o.sortPrice': 'Item price', 'o.none': 'No offers match these options.',
     'o.converted': 'Converted from {c}. The store charges in its own currency.',
-    'o.disclosure': 'Offers updated on {d}. Sorted by total price including delivery. DOABNO may earn a commission from these stores; it never changes the order.',
+    'o.disclosure': 'Offers updated on {d}. Sorted by total price including delivery. DOABNO may earn a commission from these stores; it never changes the order. As an Amazon Associate, DOABNO earns from qualifying purchases.',
     'h.30': '30 days', 'h.90': '90 days', 'h.low': 'Lowest', 'h.avg': 'Average', 'h.high': 'Highest',
     'h.today': 'Today', 'h.avgShort': 'Avg',
     'chart.label': 'Lowest price over the last {n} days: lowest {lo}, average {avg}, highest {hi}. Use the arrow keys to read daily prices.',
@@ -103,7 +103,7 @@ window.I18N = {
     'footer.publishers': 'Publishers and affiliates',
     'footer.legal': 'Legal', 'footer.terms': 'Terms of use', 'footer.privacy': 'Privacy policy', 'footer.cookies': 'Cookie policy',
     'footer.cookieSettings': 'Cookie settings', 'footer.dns': 'Do not sell my info (CCPA)',
-    'footer.disclosure': 'DOABNO may earn a commission when you buy through links on this site. Prices and availability are provided by stores and may change.',
+    'footer.disclosure': 'DOABNO may earn a commission when you buy through links on this site. Prices and availability are provided by stores and may change. As an Amazon Associate, DOABNO earns from qualifying purchases.',
     notFound: 'Page not found'
   },
   ar: {
@@ -177,7 +177,7 @@ window.I18N = {
     'o.best': 'أفضل سعر', 'o.onlyStock': 'المتوفر فقط', 'o.freeShip': 'توصيل مجاني فقط',
     'o.sortTotal': 'السعر الإجمالي', 'o.sortPrice': 'سعر المنتج', 'o.none': 'لا توجد عروض تطابق هذه الخيارات.',
     'o.converted': 'محوّل من {c}. يحاسبك المتجر بعملته.',
-    'o.disclosure': 'آخر تحديث للعروض في {d}. مرتبة حسب السعر الإجمالي شاملًا التوصيل. قد يحصل دوابنو على عمولة من هذه المتاجر، ولا يؤثر ذلك على الترتيب.',
+    'o.disclosure': 'آخر تحديث للعروض في {d}. مرتبة حسب السعر الإجمالي شاملًا التوصيل. قد يحصل دوابنو على عمولة من هذه المتاجر، ولا يؤثر ذلك على الترتيب. بصفتها شريكًا في برنامج Amazon Associates، تحصل دوابنو على عمولة من عمليات الشراء المؤهلة.',
     'h.30': '30 يومًا', 'h.90': '90 يومًا', 'h.low': 'الأدنى', 'h.avg': 'المتوسط', 'h.high': 'الأعلى',
     'h.today': 'اليوم', 'h.avgShort': 'المتوسط',
     'chart.label': 'أقل سعر خلال آخر {n} يومًا: الأدنى {lo}، والمتوسط {avg}، والأعلى {hi}. استخدم مفاتيح الأسهم لقراءة الأسعار اليومية.',
@@ -212,7 +212,7 @@ window.I18N = {
     'footer.publishers': 'الناشرون والشركاء',
     'footer.legal': 'قانوني', 'footer.terms': 'شروط الاستخدام', 'footer.privacy': 'سياسة الخصوصية', 'footer.cookies': 'سياسة ملفات الارتباط',
     'footer.cookieSettings': 'إعدادات ملفات الارتباط', 'footer.dns': 'لا تبع معلوماتي (CCPA)',
-    'footer.disclosure': 'قد يحصل دوابنو على عمولة عند الشراء عبر الروابط في هذا الموقع. الأسعار والتوفر مقدمة من المتاجر وقد تتغير.',
+    'footer.disclosure': 'قد يحصل دوابنو على عمولة عند الشراء عبر الروابط في هذا الموقع. الأسعار والتوفر مقدمة من المتاجر وقد تتغير. بصفتها شريكًا في برنامج Amazon Associates، تحصل دوابنو على عمولة من عمليات الشراء المؤهلة.',
     notFound: 'الصفحة غير موجودة'
   }
 };
