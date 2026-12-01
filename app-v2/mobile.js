@@ -585,7 +585,8 @@
     const recent = state.recent.map(productById).filter(p => p && offersOf(p).length).slice(0, 10);
     const popular = listed().sort(byPopularity).slice(0, 5);
     const sc = showcase();
-    const noStores = !(D.STORES[state.market] || []).length;   // a new market whose stores are not connected yet
+    // A market whose stores are not connected yet, or that has stores but no priced products in the catalogue yet.
+    const noStores = !(D.STORES[state.market] || []).length || !listed().length;
     return {
       tab: '', bar: appBar({ logo: true, actions: bellBtn() }), after: sc.ok ? runShowcase : null,
       html: '<div class="search-row"><a class="search-field" href="#/search">' + icon(ICONS.search, 20) + '<span>' + t('search.ph') + '</span></a>' +

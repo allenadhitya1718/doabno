@@ -61,7 +61,7 @@
       filters: 'Filters', fStore: 'Store', fBrand: 'Brand', fPrice: 'Total price', fOpts: 'Availability & delivery', min: 'Min', max: 'Max', fFree: 'Free delivery', fStock: 'In stock', clear: 'Clear all',
       showMore: 'Show more', none: 'No products found', noneD: 'Try a different spelling, remove a filter or browse categories.', home: 'Home',
       'p.bestTotal': 'Best total price', 'p.vs': '{x} below 30-day average', 'p.vsUp': '{x} above 30-day average', 'p.product': 'Product', 'p.delivery': 'Delivery', 'p.total': 'Total', free: 'Free',
-      'p.visit': 'Visit {s}', 'amz.t': 'Also check {s}', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
+      'p.visit': 'Visit {s}', 'mkt.empty.t': 'Stores in {m} are on the way', 'mkt.empty.d': 'We are connecting stores in this country. Meanwhile, you can compare prices in Saudi Arabia.', 'mkt.empty.go': 'Show prices in Saudi Arabia', 'amz.t': 'Also check {s}', 'amz.s': 'Amazon prices are not shown here. See the latest price on Amazon.', 'amz.b': 'Check price on Amazon', 'p.alert': 'Set price alert', 'p.alertOn': 'Alert on: below {x}', 'p.save': 'Save', 'p.saved': 'Saved',
       'p.compare': 'Compare stores', 'p.history': 'Price history', 'p.d30': '30 days', 'p.d90': '90 days', 'p.hi': 'Highest', 'p.cur': 'Current', 'p.lo': 'Lowest',
       'p.specs': 'Key features', 'p.reviews': '{n} reviews', 'th.store': 'Store', 'th.price': 'Price', 'th.ship': 'Delivery', 'th.total': 'Total', 'th.stock': 'Availability',
       inStock: 'In stock', outStock: 'Out of stock', days: '{a}–{b} days', visit: 'Visit store', promo: 'Code {c}', bestTag: 'Best price', dropTag: '↓ {n}%',
@@ -112,7 +112,7 @@
       filters: 'التصفية', fStore: 'المتجر', fBrand: 'الماركة', fPrice: 'السعر الإجمالي', fOpts: 'التوفر والتوصيل', min: 'الأدنى', max: 'الأعلى', fFree: 'توصيل مجاني', fStock: 'متوفر', clear: 'مسح الكل',
       showMore: 'عرض المزيد', none: 'لا توجد منتجات', noneD: 'جرّب كتابة مختلفة أو أزل أحد الفلاتر أو تصفح الأقسام.', home: 'الرئيسية',
       'p.bestTotal': 'أفضل سعر إجمالي', 'p.vs': 'أقل بـ {x} من متوسط 30 يومًا', 'p.vsUp': 'أعلى بـ {x} من متوسط 30 يومًا', 'p.product': 'المنتج', 'p.delivery': 'التوصيل', 'p.total': 'الإجمالي', free: 'مجاني',
-      'p.visit': 'زيارة {s}', 'amz.t': 'تحقق أيضًا من {s}', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
+      'p.visit': 'زيارة {s}', 'mkt.empty.t': 'المتاجر في {m} قادمة قريبًا', 'mkt.empty.d': 'نعمل على ربط المتاجر في هذه الدولة. وحتى ذلك الحين يمكنك مقارنة الأسعار في السعودية.', 'mkt.empty.go': 'عرض الأسعار في السعودية', 'amz.t': 'تحقق أيضًا من {s}', 'amz.s': 'لا نعرض أسعار أمازون هنا. شاهد أحدث سعر في أمازون.', 'amz.b': 'شاهد السعر في أمازون', 'p.alert': 'فعّل تنبيه السعر', 'p.alertOn': 'التنبيه مفعّل: أقل من {x}', 'p.save': 'حفظ', 'p.saved': 'محفوظ',
       'p.compare': 'قارن المتاجر', 'p.history': 'سجل الأسعار', 'p.d30': '30 يومًا', 'p.d90': '90 يومًا', 'p.hi': 'الأعلى', 'p.cur': 'الحالي', 'p.lo': 'الأدنى',
       'p.specs': 'أهم المزايا', 'p.reviews': '{n} تقييم', 'th.store': 'المتجر', 'th.price': 'السعر', 'th.ship': 'التوصيل', 'th.total': 'الإجمالي', 'th.stock': 'التوفر',
       inStock: 'متوفر', outStock: 'غير متوفر', days: '{a}–{b} أيام', visit: 'زيارة المتجر', promo: 'الكود {c}', bestTag: 'أفضل سعر', dropTag: '↓ {n}%',
@@ -842,6 +842,9 @@
   }
   function home() {
     const all = items();
+    // A market whose stores are not connected yet (no priced products): say so instead of an empty, broken home page.
+    if (!all.length) return '<section class="hero"><div class="wrap"><div class="mkt-empty"><h1>' + t('mkt.empty.t', { m: esc(nm(MK[market] || MK.sa)) }) + '</h1>' +
+      '<p class="sub">' + t('mkt.empty.d') + '</p><button class="btn primary" type="button" data-go-market="sa">' + t('mkt.empty.go') + '</button></div></div></section>';
     const feat = all.find(i => i.p.id === 'iphone-17-pro') || all[0];
     const popularRows = all.slice().sort((a, b) => b.p.reviews - a.p.reviews).slice(0, 8);
     const drops = all.slice().sort((a, b) => b.p.drop - a.p.drop).slice(0, 4);
@@ -1276,7 +1279,7 @@
     $$('.topnav a.nav-i').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + path));
     if (!same) window.scrollTo(0, 0);
     setMeta(seg, q);
-    if (!seg.length) {
+    if (!seg.length && $('#heroSearch')) {
       wireSearch($('#heroSearch'), $('#heroQ'), $('#suggestHero'));
       const feat0 = items().find(i => i.p.id === 'iphone-17-pro') || items()[0];
       vizStart(feat0);
@@ -1353,6 +1356,8 @@
     document.addEventListener('click', async e => {
       const so = e.target.closest('[data-oauth]');
       if (so) { location.href = ACC.oauthUrl(so.dataset.oauth); return; }
+      const gm = e.target.closest('[data-go-market]');
+      if (gm) { market = gm.dataset.goMarket; currency = null; store.set('market', market); store.set('currency', null); $('#marketSelect').value = market; applyLang(); route(); return; }
       const az = e.target.closest('[data-amz]');
       if (az) {
         const go = (window.DOABNO_CONFIG || {}).clickOutUrl, p = byId(az.dataset.amz);

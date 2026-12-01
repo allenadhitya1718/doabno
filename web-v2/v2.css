@@ -942,3 +942,6 @@ html[lang="ar"] .app-promo2 h2 { letter-spacing: 0; line-height: 1.35; }
 .boot i:nth-child(1) { width: 55%; height: 30px; } .boot i:nth-child(2) { width: 80%; } .boot i:nth-child(3) { width: 65%; } .boot i:nth-child(4) { height: 120px; border-radius: 14px; }
 @keyframes bootpulse { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .boot i { animation: none; } }
+
+.mkt-empty { max-width: 640px; padding: 48px 0 56px; }
+.mkt-empty .btn { margin-top: 16px; }
