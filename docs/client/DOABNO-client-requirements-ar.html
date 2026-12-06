@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>DOABNO - المتطلبات الكاملة للربط</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  :root { --ink: #0D2942; --muted: #5b6b7b; --line: #dfe5ec; --accent: #E8792B; --wash: #f5f7fa; --ok: #1f7a4d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 10.2pt/1.42 "Segoe UI", Tahoma, Arial, sans-serif; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .en { direction: ltr; text-align: left; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--accent); padding-bottom: 6px; margin-bottom: 10px; }
+  header .brand { font-weight: 800; font-size: 15pt; letter-spacing: .5px; }
+  header .brand b { color: var(--accent); }
+  header .date { color: var(--muted); font-size: 9.5pt; }
+  h1 { font-size: 17pt; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 12px; }
+  h2 { font-size: 12.5pt; margin: 9px 0 4px; padding: 3px 10px; background: var(--wash); border-inline-start: 4px solid var(--accent); }
+  ol, ul { margin: 4px 0; padding-inline-start: 22px; }
+  li { margin: 2px 0; }
+  .have li::marker { color: var(--ok); }
+  .note { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 10pt; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  td, th { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: start; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 9.5pt; }
+  .num { color: var(--accent); font-weight: 700; width: 24px; }
+  .letter { border: 1px solid var(--line); padding: 14px 16px; font-size: 10.5pt; }
+  .letter p { margin: 6px 0; }
+  .field { display: inline-block; min-width: 140px; border-bottom: 1px dotted var(--muted); }
+  .sign { display: flex; gap: 40px; margin-top: 18px; }
+  .sign div { flex: 1; border-top: 1px solid var(--ink); padding-top: 4px; font-size: 9.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- Page 1: Arabic -->
+<section class="page">
+  <header><span class="brand">DOA<b>BNO</b></span><span class="date">ديسمبر 2026</span></header>
+  <h1>المتطلبات الكاملة لربط حسابات الشركة</h1>
+  <p class="lead">هذا الحصر الكامل لكل ما نحتاجه من العميل لإكمال الربط، ولن نطلب أي شيء بعده.</p>
+
+  <h2>أولًا: المستندات المطلوبة</h2>
+  <ol>
+    <li>صورة هوية المدير (الأستاذ مشاري الشريف).</li>
+    <li>العنوان الوطني كامل (رقم المبنى، الرمز البريدي، الرقم الإضافي)، ويفضل شهادة العنوان الوطني.</li>
+    <li>شهادة التسجيل الضريبي من هيئة الزكاة والضريبة والجمارك (فيها الرقم المميز: 10 أرقام يبدأ بـ 3).</li>
+    <li>تأكيد هل الشركة مسجلة في ضريبة القيمة المضافة أو لا (إذا كانت مسجلة نحتاج شهادتها).</li>
+    <li>خطاب تفويض موقّع ومختوم من المدير (النموذج مرفق في الصفحة التالية).</li>
+  </ol>
+  <p><strong>موجود لدينا:</strong></p>
+  <ul class="have"><li>السجل التجاري</li><li>خطاب الآيبان من مصرف الراجحي</li></ul>
+
+  <h2>ثانيًا: اجتماع واحد مع المدير (حوالي ساعة)</h2>
+  <p>يكون من جوال المدير أو جهازه داخل السعودية، لأن بعض المواقع تتحقق من الموقع والهوية:</p>
+  <ol start="6">
+    <li>فتح حساب Payoneer باسم الشركة (يتحقق من الهوية وقد يطلب صورة شخصية).</li>
+    <li>كتابة الرقم الضريبي والتوقيع على النماذج الضريبية في الحسابات.</li>
+    <li>أن يكون جوال وإيميل الشركة معه لاستقبال رموز التحقق.</li>
+  </ol>
+
+  <h2>ثالثًا: الشركات التي نربط معها</h2>
+  <table>
+    <tr><th></th><th>الشركة</th><th>الحالة</th></tr>
+    <tr><td class="num">1</td><td>أمازون السعودية</td><td>الحساب جاهز</td></tr>
+    <tr><td class="num">2</td><td>أمازون أمريكا</td><td>الحساب جاهز، يحتاج ربط Payoneer لاستلام الأرباح</td></tr>
+    <tr><td class="num">3</td><td>أمازون بريطانيا</td><td>الحساب جاهز، يحتاج ربط Payoneer لاستلام الأرباح</td></tr>
+    <tr><td class="num">4</td><td>نون</td><td>تم تحويله لحساب شركة ورفع السجل، باقي الاعتماد</td></tr>
+    <tr><td class="num">5</td><td>Awin (ومعها ShareASale)</td><td>في آخر خطوة، ينتظر الرمز البريدي</td></tr>
+    <tr><td class="num">6</td><td>CJ</td><td>الحساب منشأ، باقي العنوان والنموذج الضريبي</td></tr>
+    <tr><td class="num">7</td><td>Payoneer</td><td>لاستلام أرباح أمازون أمريكا وبريطانيا، يُفتح في الاجتماع</td></tr>
+  </table>
+
+  <h2>بخصوص المتاجر في ملفات الدفع مقابل النقرة والدول</h2>
+  <p>مثل إكسترا، النهدي، ساكو، جرير، والمتاجر في الكويت وقطر والبحرين وعُمان:</p>
+  <ol>
+    <li>هذه ليست حسابات تسجيل، بل اتفاقيات مباشرة مع كل متجر على حدة، نتفاوض معهم على سعر النقرة أو العمولة، وتتم واحدة تلو الأخرى بعد إطلاق الموقع.</li>
+    <li>أسعار إكسترا والنهدي وساكو ظاهرة في الموقع من الآن، والاتفاقية فقط لكي نبدأ نحصل على مقابل منها.</li>
+    <li>كل متجر يقبل الاتفاقية حسب قراره، فلا نستطيع تحديد موعدها.</li>
+    <li>المستندات في هذه القائمة تكفي لهذه الاتفاقيات أيضًا، فلن نحتاج أن نطلب من العميل شيئًا جديدًا لها.</li>
+  </ol>
+</section>
+
+<!-- Page 3: authorization letter template -->
+<section class="page">
+  <header><span class="brand">DOA<b>BNO</b></span><span class="date">نموذج خطاب التفويض</span></header>
+  <p class="lead">يُطبع على ورق الشركة الرسمي، ويُعبّأ ما بين الأقواس، ويوقّع ويختم من المدير. ويفضّل أن يراجعه المستشار القانوني للشركة قبل التوقيع.</p>
+  <div class="letter">
+    <p><strong>شركة دوابنو لتقنية المعلومات</strong><br>السجل التجاري / الرقم الموحد: 7055569433<br>العنوان: الرياض، حي العقيق، الدائري الشمالي الفرعي</p>
+    <p>التاريخ: <span class="field"></span></p>
+    <p><strong>إلى من يهمه الأمر</strong> (شبكات التسويق بالعمولة والمتاجر الشريكة)</p>
+    <p><strong>الموضوع: تفويض بالتسجيل وإدارة حسابات التسويق بالعمولة نيابة عن الشركة</strong></p>
+    <p>نحن شركة دوابنو لتقنية المعلومات، المشغّلة لخدمة مقارنة الأسعار DOABNO (doabno.com)، نفوّض <span class="field"></span> (الطرف المفوَّض) بما يلي نيابة عن الشركة:</p>
+    <ol>
+      <li>التقديم على برامج التسويق بالعمولة والشراكة وخلاصات المنتجات باسم الشركة.</li>
+      <li>إنشاء الحسابات المرتبطة وإدارتها، بما فيها روابط التتبع والتقارير.</li>
+      <li>استلام إشعارات الحسابات ورسائل الاعتماد.</li>
+      <li>الموافقة على شروط البرامج بعد موافقة المفوّض بالتوقيع عن الشركة فقط.</li>
+    </ol>
+    <p>ولا يحق للطرف المفوَّض توقيع العقود نيابة عن الشركة، أو تغيير بيانات الحساب البنكي لاستلام الأرباح، أو الالتزام بأي مدفوعات.</p>
+    <p>تُحوَّل العمولات إلى حساب الشركة: مصرف الراجحي، باسم شركة دوابنو لتقنية المعلومات، SWIFT: RJHISARI، الآيبان حسب خطاب الآيبان الصادر من المصرف.</p>
+    <p>يسري هذا التفويض من تاريخه حتى <span class="field"></span> أو حتى تلغيه الشركة كتابيًا.</p>
+    <div class="sign"><div>الاسم: مشاري بن علي بن شرف الشريف — المسمى: مدير الشركة</div><div>التوقيع</div><div>ختم الشركة</div></div>
+  </div>
+</section>
+
+</body>
+</html>
