@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>DOABNO - Requirements and companies by country</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  :root { --ink: #0D2942; --muted: #5b6b7b; --line: #dfe5ec; --accent: #E8792B; --wash: #f5f7fa; --ok: #1f7a4d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 10.2pt/1.42 "Segoe UI", Tahoma, Arial, sans-serif; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .en { direction: ltr; text-align: left; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--accent); padding-bottom: 6px; margin-bottom: 10px; }
+  header .brand { font-weight: 800; font-size: 15pt; letter-spacing: .5px; }
+  header .brand b { color: var(--accent); }
+  header .date { color: var(--muted); font-size: 9.5pt; }
+  h1 { font-size: 17pt; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 12px; }
+  h2 { font-size: 12.5pt; margin: 9px 0 4px; padding: 3px 10px; background: var(--wash); border-inline-start: 4px solid var(--accent); }
+  ol, ul { margin: 4px 0; padding-inline-start: 22px; }
+  li { margin: 2px 0; }
+  .have li::marker { color: var(--ok); }
+  .note { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 10pt; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  td, th { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: start; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 9.5pt; }
+  .num { color: var(--accent); font-weight: 700; width: 24px; }
+  .letter { border: 1px solid var(--line); padding: 14px 16px; font-size: 10.5pt; }
+  .letter p { margin: 6px 0; }
+  .field { display: inline-block; min-width: 140px; border-bottom: 1px dotted var(--muted); }
+  .sign { display: flex; gap: 40px; margin-top: 18px; }
+  .sign div { flex: 1; border-top: 1px solid var(--ink); padding-top: 4px; font-size: 9.5pt; color: var(--muted); }
+</style>
+
+<style>
+  .tag { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 9pt; white-space: nowrap; }
+  .t-ok { background: #e3f4ea; color: #1f7a4d; }
+  .t-wait { background: #fdf0e4; color: #b35a14; }
+  .t-later { background: #eef1f5; color: #5b6b7b; }
+  .legend { font-size: 9.5pt; color: var(--muted); margin: 4px 0 8px; }
+  h3 { font-size: 11.5pt; margin: 10px 0 3px; color: var(--ink); }
+  td.k { width: 32%; font-weight: 600; }
+  td.s { width: 24%; }
+  .small { font-size: 9.5pt; color: var(--muted); }
+  table { break-inside: avoid; } h2 { break-after: avoid; }
+</style>
+</head>
+<body>
+<section class="page">
+  <header><span class="brand">DOA<b>BNO</b></span><span class="date">December 2026</span></header>
+  <h1>Complete requirements for connecting the company's accounts</h1>
+  <p class="lead">This is the complete list of everything we need from the client to finish the integrations. We will not ask for anything after this.</p>
+  <h2>1. Documents needed</h2>
+  <ol>
+    <li>A copy of the manager's ID (Mr. Mishari Al-Sharif).</li>
+    <li>The full national address (building no., postal code, additional no.), preferably the national address certificate.</li>
+    <li>The ZATCA tax registration certificate (showing the 10-digit number starting with 3).</li>
+    <li>Confirmation of whether the company is VAT registered (if it is, we need the VAT certificate).</li>
+  </ol>
+  <p><strong>We already have:</strong></p>
+  <ul class="have"><li>The commercial registration (CR)</li><li>The Al Rajhi IBAN letter</li></ul>
+  <h2>2. One meeting with the manager (about an hour)</h2>
+  <p>From the manager's phone or computer inside Saudi Arabia, because some sites check location and identity:</p>
+  <ol start="5">
+    <li>Open a Payoneer account in the company's name (it checks the ID and may ask for a selfie).</li>
+    <li>Enter the tax number and sign the tax forms in the accounts.</li>
+    <li>Have the company's mobile and email at hand to receive verification codes.</li>
+  </ol>
+  <h2>3. The companies we connect with</h2>
+  <table>
+    <tr><th></th><th>Company</th><th>Status</th></tr>
+    <tr><td class="num">1</td><td>Amazon Saudi Arabia</td><td>Account ready</td></tr>
+    <tr><td class="num">2</td><td>Amazon US</td><td>Account ready; needs Payoneer linked to receive earnings</td></tr>
+    <tr><td class="num">3</td><td>Amazon UK</td><td>Account ready; needs Payoneer linked to receive earnings</td></tr>
+    <tr><td class="num">4</td><td>noon</td><td>Switched to a company account and CR uploaded; approval pending</td></tr>
+    <tr><td class="num">5</td><td>Awin (including ShareASale)</td><td>At the last step; waiting for the postal code</td></tr>
+    <tr><td class="num">6</td><td>CJ</td><td>Account created; address and tax form pending</td></tr>
+    <tr><td class="num">7</td><td>Payoneer</td><td>To receive Amazon US and UK earnings; opened in the meeting</td></tr>
+  </table>
+  <h2>About the stores in the pay-per-click and country documents</h2>
+  <p>Such as eXtra, Nahdi, Saco, Jarir, and the stores in Kuwait, Qatar, Bahrain and Oman:</p>
+  <ol>
+    <li>These are not signup accounts. They are direct agreements with each store separately: we negotiate the price per click or the commission, one by one, after the site launches.</li>
+    <li>eXtra, Nahdi and Saco prices already show on the site; the agreement is only so we start getting paid for them.</li>
+    <li>Each store decides whether to accept, so we cannot set a date for them.</li>
+    <li>The documents in this list are also enough for those agreements, so we will not need to ask the client for anything new for them.</li>
+  </ol>
+</section>
+<section class="page"><header><span class="brand">DOA<b>BNO</b></span><span class="date">Companies we connect with, by country</span></header><h1>Companies we connect with in each country</h1><p class="lead">Status as of December 2026. Each store on an affiliate network approves our application separately after we join the network, and direct agreements are made one by one after launch.</p><p class="legend"><span class="tag t-ok">Ready</span> working now &nbsp; <span class="tag t-wait">Waiting</span> waiting for details or approval &nbsp; <span class="tag t-later">Later</span> after launch</p><h2>Saudi Arabia</h2><p class="small" style="margin:0 0 3px">The main market; prices are live now</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">Amazon Saudi Arabia</td><td class="s"><span class="tag t-ok">Account ready</span></td><td>Commission from Amazon Associates. The "Check price on Amazon" button is live on the site. Tax form pending.</td></tr><tr><td class="k">noon</td><td class="s"><span class="tag t-wait">Awaiting approval</span></td><td>Commission from the noon affiliate program. Switched to a company account with the CR uploaded; the manager's ID and bank account are pending.</td></tr><tr><td class="k">eXtra, Nahdi, Saco</td><td class="s"><span class="tag t-ok">Prices live</span></td><td>Their prices update daily on the site now. Commission needs a direct agreement with each store.</td></tr><tr><td class="k">Jarir</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreement only (Jarir's site does not allow reading prices).</td></tr><tr><td class="k">Sharaf DG, Ounass, Centrepoint/Max, Mumzworld, Sephora, Xcite, Carrefour, Namshi</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreements (not on the approved affiliate networks).</td></tr></table><h2>United Arab Emirates</h2><p class="small" style="margin:0 0 3px">Shows "stores are on the way" until the first store is connected</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">noon UAE</td><td class="s"><span class="tag t-wait">After noon approval</span></td><td>The same noon account covers the UAE.</td></tr><tr><td class="k">Sharaf DG, Jumbo, Ounass, Centrepoint/Max, Sephora, Boots, Mumzworld, FirstCry, Carrefour, Namshi</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreement with each store.</td></tr></table><h2>Kuwait</h2><p class="small" style="margin:0 0 3px">Selectable in the app; stores are on the way</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">noon (delivers to Kuwait)</td><td class="s"><span class="tag t-later">Ask noon</span></td><td>The noon program does not cover Kuwait yet; we ask noon to add it to our account.</td></tr><tr><td class="k">Xcite, Best Al-Yousifi, Eureka, Blink, Lulu, Ourshopee, Ounass, Centrepoint/Max, Sephora, Boots, Jarir, Namshi</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreement with each store.</td></tr></table><h2>Qatar</h2><p class="small" style="margin:0 0 3px">Selectable in the app; stores are on the way</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">noon (delivers to Qatar)</td><td class="s"><span class="tag t-later">Ask noon</span></td><td>Qatar is not in the noon program yet; we ask noon to add it.</td></tr><tr><td class="k">Jumbo, Fnac, Lulu, Centrepoint/Max, Sephora, Jarir, Virgin, Carrefour, Namshi, Ounass</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreement with each store.</td></tr></table><h2>Bahrain</h2><p class="small" style="margin:0 0 3px">Selectable in the app; stores are on the way</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">noon (delivers to Bahrain)</td><td class="s"><span class="tag t-later">Ask noon</span></td><td>Bahrain is not in the noon program yet; we ask noon to add it.</td></tr><tr><td class="k">Sharaf DG, Lulu, Ourshopee, Ounass, Centrepoint/Max, Sephora, Boots, Jarir, Virgin, Namshi</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreement with each store.</td></tr></table><h2>Oman</h2><p class="small" style="margin:0 0 3px">Selectable in the app; stores are on the way</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">noon (delivers to Oman)</td><td class="s"><span class="tag t-later">Ask noon</span></td><td>Oman is not in the noon program yet; we ask noon to add it.</td></tr><tr><td class="k">Sharaf DG, Lulu, Ourshopee, Ounass, Centrepoint/Max, Sephora, Namshi</td><td class="s"><span class="tag t-later">Later</span></td><td>Direct agreement with each store.</td></tr></table><h2>United States</h2><p class="small" style="margin:0 0 3px">Shows "stores are on the way" until products are added</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">Amazon US</td><td class="s"><span class="tag t-ok">Account ready</span></td><td>Commission from Amazon Associates. Earnings received through Payoneer (opened in the meeting).</td></tr><tr><td class="k">CJ (affiliate network)</td><td class="s"><span class="tag t-wait">Waiting for address</span></td><td>Account created; once complete we apply to the network's stores one by one.</td></tr><tr><td class="k">Walmart, Target, Home Depot, Ulta, Nordstrom, Sephora, B&amp;H, Best Buy, Macy's</td><td class="s"><span class="tag t-later">Later</span></td><td>Not on Awin or CJ, so a direct agreement is needed.</td></tr></table><h2>United Kingdom</h2><p class="small" style="margin:0 0 3px">The best market to start with through Awin</p><table><tr><th>Company / store</th><th>Status</th><th>How it connects and earns</th></tr><tr><td class="k">Amazon UK</td><td class="s"><span class="tag t-ok">Account ready</span></td><td>Commission from Amazon Associates. Earnings received through Payoneer.</td></tr><tr><td class="k">Awin (including ShareASale)</td><td class="s"><span class="tag t-wait">Waiting for postal code</span></td><td>After joining, we apply to its stores: Currys, Very, AO, Boots, Lookfantastic, JD Sports.</td></tr><tr><td class="k">Argos</td><td class="s"><span class="tag t-wait">After CJ is complete</span></td><td>On the CJ network.</td></tr><tr><td class="k">John Lewis, ASOS</td><td class="s"><span class="tag t-later">Later</span></td><td>Not on Awin or CJ, so a direct agreement is needed.</td></tr></table><div class="note">We only use the networks in the requirements document: Amazon Associates (Saudi Arabia, US and UK), Awin (including ShareASale), CJ and noon. Any store outside these networks is connected through a direct agreement and needs no extra documents from the client.</div></section>
+</body>
+</html>
