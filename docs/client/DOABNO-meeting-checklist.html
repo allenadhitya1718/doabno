@@ -5,139 +5,286 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DOABNO client meeting checklist</title>
 <style>
-  :root { --ink: #0D2942; --muted: #5b6b7b; --line: #e3e8ee; --accent: #E8792B; --wash: #f6f8fa; --ok: #1f7a4d; --okw: #e3f4ea; }
+  :root { --ink: #0D2942; --muted: #5b6b7b; --line: #e3e8ee; --accent: #E8792B; --wash: #f6f8fa; --ok: #1f7a4d; --okw: #e3f4ea; --warn: #b35a14; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.5 "Segoe UI", Inter, system-ui, sans-serif; }
-  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 24px; margin: 0; }
-  .top { position: sticky; top: 0; background: #fff; padding: 10px 0; border-bottom: 1px solid var(--line); z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .bar { flex: 1; min-width: 160px; height: 8px; background: var(--wash); border-radius: 4px; overflow: hidden; }
+  main { max-width: 940px; margin: 0 auto; padding: 0 16px 64px; }
+  .top { position: sticky; top: 0; background: #fff; padding: 12px 0; border-bottom: 1px solid var(--line); z-index: 3; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; }
+  .bar { flex: 1; min-width: 140px; height: 8px; background: var(--wash); border-radius: 4px; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
   .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  section { margin-top: 22px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  section > h2 { margin: 0; padding: 10px 14px; font-size: 16px; background: var(--wash); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .reset { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 12px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  nav a { font-size: 13px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 2px 10px; }
+  nav a:hover { border-color: var(--accent); }
+  .rules { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  section { margin-top: 22px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 70px; }
+  section > h2 { margin: 0; padding: 10px 14px; font-size: 17px; background: var(--wash); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
   section > h2 a { font-size: 13px; font-weight: 500; color: var(--accent); }
-  .who { font-size: 12px; font-weight: 600; color: var(--muted); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); align-items: flex-start; }
-  li:first-child { border-top: 0; }
+  .status { padding: 8px 14px; font-size: 13.5px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .status b { color: var(--ink); }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0; padding: 10px 14px 4px; }
+  ul { list-style: none; margin: 0; padding: 0 0 6px; }
+  li { display: flex; gap: 10px; padding: 7px 14px; align-items: flex-start; }
+  li + li { border-top: 1px dashed var(--line); }
   li.done { background: var(--okw); }
-  li.done .t { color: var(--muted); text-decoration: line-through; }
+  li.done .t { color: var(--muted); }
+  li .n { color: var(--accent); font-weight: 700; min-width: 18px; }
   input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--ok); }
   .t { flex: 1; }
-  .ar { direction: rtl; display: block; color: var(--muted); font-size: 14px; font-family: "Segoe UI", Tahoma, sans-serif; }
+  .ar { direction: rtl; display: block; color: var(--muted); font-size: 14px; }
   .vals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  button.copy { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 8px; font: 12.5px "Segoe UI", sans-serif; color: var(--ink); cursor: pointer; }
+  button.copy { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 8px; font: 12.5px "Segoe UI", sans-serif; color: var(--ink); cursor: pointer; text-align: start; }
   button.copy:hover { border-color: var(--accent); }
   button.copy.ok { border-color: var(--ok); color: var(--ok); }
   input.note { width: 100%; margin-top: 4px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 14px; }
-  .warn { font-size: 12.5px; color: #b35a14; }
-  .rules { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .reset { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 12px; }
+  .warn { display: block; font-size: 12.5px; color: var(--warn); }
+  .doc { color: var(--ok); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  td, th { padding: 6px 14px; border-top: 1px solid var(--line); text-align: start; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); }
+  pre { white-space: pre-wrap; margin: 0; padding: 10px 14px; font: 13.5px/1.55 "Segoe UI", sans-serif; background: #fbfcfd; border-top: 1px solid var(--line); }
+  pre[dir=rtl] { text-align: right; }
+  .tplbar { padding: 6px 14px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <h1>Client meeting checklist</h1>
+    <h1>DOABNO client meeting</h1>
     <div class="bar"><i id="bar"></i></div>
     <span class="count" id="count"></span>
     <button class="reset" id="reset">Reset</button>
   </div>
-  <p class="rules">Ticks and notes stay in this browser only. The client types every password, verification code, ID number, tax number and IBAN himself; we only guide. Click a grey value to copy it.</p>
+  <nav>
+    <a href="#docs">Documents</a><a href="#ask">Ask first</a><a href="#payoneer">Payoneer</a><a href="#amzsa">Amazon.sa</a><a href="#amzus">Amazon.com</a><a href="#amzuk">Amazon.co.uk</a><a href="#noon">noon</a><a href="#awin">Awin</a><a href="#cj">CJ</a><a href="#direct">Direct store deals</a><a href="#end">Wrap-up</a>
+  </nav>
+  <p class="rules">Ticks and notes are saved in this browser only. The manager types every password, verification code, ID number, tax number, IBAN and signature himself; we guide and fill the rest. Grey boxes copy their text with one click.</p>
 
-  <section>
-    <h2>0. Start of the meeting: ask the client <span class="who">Ask</span></h2>
+  <!-- DOCUMENTS -->
+  <section id="docs">
+    <h2>A. Documents: who needs what</h2>
+    <table>
+      <tr><th>Document</th><th>Have it?</th><th>Needed by</th></tr>
+      <tr><td>Commercial registration (CR) <span class="ar">السجل التجاري</span></td><td class="doc">Yes</td><td>Payoneer, noon (uploaded), Awin, CJ, direct deals</td></tr>
+      <tr><td>Al Rajhi IBAN letter <span class="ar">خطاب الآيبان</span></td><td class="doc">Yes</td><td>Payoneer withdrawals, noon bank account</td></tr>
+      <tr><td>Manager's national ID <span class="ar">هوية المدير</span></td><td>Bring</td><td>Payoneer (identity check), noon approval</td></tr>
+      <tr><td>National address: building no., postal code, additional no. <span class="ar">العنوان الوطني</span></td><td>Bring</td><td>Payoneer, Awin, CJ (postal code required), Amazon address update</td></tr>
+      <tr><td>ZATCA tax number (10 digits, starts with 3) / certificate <span class="ar">الرقم المميز / شهادة هيئة الزكاة</span></td><td>Bring</td><td>Amazon.sa, Amazon.com, Amazon.co.uk and CJ tax forms</td></tr>
+      <tr><td>VAT status (registered or not) <span class="ar">التسجيل في ضريبة القيمة المضافة</span></td><td>Confirm</td><td>noon, Amazon.sa tax form</td></tr>
+      <tr><td>Company mobile and email (for codes) <span class="ar">جوال وإيميل الشركة</span></td><td>Bring</td><td>Payoneer, every account's verification</td></tr>
+    </table>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask">
+    <h2>0. Start: ask the client</h2>
     <ul>
       <li><input type="checkbox"><span class="t">Manager Mishari Al-Sharif is present, on his own phone or computer in Saudi Arabia<span class="ar">الأستاذ مشاري حاضر ومن جواله أو جهازه داخل السعودية</span></span></li>
-      <li><input type="checkbox"><span class="t">Has his national ID with him<span class="ar">هوية المدير معه</span></span></li>
-      <li><input type="checkbox"><span class="t">Company mobile (+966 509996056) and email are with him, for verification codes<span class="ar">جوال وإيميل الشركة معه لاستقبال رموز التحقق</span></span></li>
-      <li><input type="checkbox"><span class="t">Full national address: building no., postal code, additional no.<span class="ar">العنوان الوطني: رقم المبنى، الرمز البريدي، الرقم الإضافي</span><input class="note" placeholder="Write the postal code / building no. here"></span></li>
-      <li><input type="checkbox"><span class="t">ZATCA tax number (10 digits, starts with 3) or the certificate<span class="ar">الرقم المميز من هيئة الزكاة (10 أرقام يبدأ بـ 3)</span><span class="warn">The 15-digit number sent earlier does not match; check the certificate.</span></span></li>
-      <li><input type="checkbox"><span class="t">Is the company VAT registered? (expected: No)<span class="ar">هل الشركة مسجلة في ضريبة القيمة المضافة؟</span></span></li>
+      <li><input type="checkbox"><span class="t">Has his national ID with him<span class="ar">هويتك معك؟</span></span></li>
+      <li><input type="checkbox"><span class="t">Company mobile (+966 509996056) and email are with him for codes<span class="ar">جوال وإيميل الشركة معك لاستقبال الرموز؟</span></span></li>
+      <li><input type="checkbox"><span class="t">Full national address<span class="ar">الرمز البريدي ورقم المبنى والرقم الإضافي؟</span><input class="note" placeholder="Postal code / building no. / additional no."></span></li>
+      <li><input type="checkbox"><span class="t">ZATCA tax number<span class="ar">الرقم المميز من هيئة الزكاة (10 أرقام يبدأ بـ 3)</span><span class="warn">The 15-digit number sent earlier (starts with 1) is not a TIN or VAT number; check the certificate.</span></span></li>
+      <li><input type="checkbox"><span class="t">VAT registered? (expected: No)<span class="ar">هل الشركة مسجلة في ضريبة القيمة المضافة؟</span><input class="note" placeholder="Yes / No"></span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>1. Payoneer: open the company account (manager's device) <a href="https://www.payoneer.com/ar/" target="_blank" rel="noopener">payoneer.com/ar</a></h2>
+  <!-- PAYONEER -->
+  <section id="payoneer">
+    <h2>1. Payoneer (for Amazon US and UK payouts) <a href="https://www.payoneer.com/ar/" target="_blank" rel="noopener">payoneer.com/ar</a></h2>
+    <div class="status"><b>Now:</b> not opened. Must be opened from Saudi Arabia on the manager's device (location and ID checks).</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">CR · manager's ID (may ask for a selfie) · national address · company mobile and email · IBAN letter for withdrawals</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">He opens payoneer.com on his own device and chooses Register, Business<span class="ar">يفتح الموقع من جهازه ويختار تسجيل، حساب شركة</span></span></li>
-      <li><input type="checkbox"><span class="t">Company details exactly as on the CR<div class="vals"><button class="copy">DOABNO Company For Information Technology</button><button class="copy">شركة دوابنو لتقنية المعلومات</button><button class="copy">7055569433</button><button class="copy">https://doabno.com</button></div></span></li>
-      <li><input type="checkbox"><span class="t">Type: LLC, country Saudi Arabia, business: price comparison website (online marketing / affiliate)</span></li>
-      <li><input type="checkbox"><span class="t">Address: Riyadh, Al Aqiq District, Northern Ring Branch Road + postal code<div class="vals"><button class="copy">Northern Ring Branch Road, Al Aqiq District</button><button class="copy">Riyadh</button></div></span></li>
-      <li><input type="checkbox"><span class="t">Contact person: the manager (his own name, his ID, selfie if asked)</span></li>
-      <li><input type="checkbox"><span class="t">Withdrawal bank: Al Rajhi, holder the company. He types the IBAN from the IBAN letter<div class="vals"><button class="copy">Al Rajhi Bank</button><button class="copy">RJHISARI</button></div></span></li>
-      <li><input type="checkbox"><span class="t">Submit; note the application status. Once approved, get the USD and GBP receiving account details<input class="note" placeholder="Status / notes"></span></li>
+      <li><input type="checkbox"><span class="t">He opens payoneer.com on his device → Register → <b>Business</b></span></li>
+      <li><input type="checkbox"><span class="t">Company name exactly as on the CR, registration no., website<div class="vals"><button class="copy">DOABNO Company For Information Technology</button><button class="copy">شركة دوابنو لتقنية المعلومات</button><button class="copy">7055569433</button><button class="copy">https://doabno.com</button></div></span></li>
+      <li><input type="checkbox"><span class="t">Type: Limited Liability Company (one person), Saudi Arabia. Business: price comparison website, earns affiliate commissions</span></li>
+      <li><input type="checkbox"><span class="t">Address + postal code<div class="vals"><button class="copy">Northern Ring Branch Road, Al Aqiq District</button><button class="copy">Riyadh</button><button class="copy">Riyadh Region</button></div></span></li>
+      <li><input type="checkbox"><span class="t">Contact person: the manager (his name, date of birth, ID); he verifies the mobile and email codes</span></li>
+      <li><input type="checkbox"><span class="t">Withdrawal bank: Al Rajhi, holder the company; he types the IBAN<div class="vals"><button class="copy">Al Rajhi Bank</button><button class="copy">RJHISARI</button></div></span></li>
+      <li><input type="checkbox"><span class="t">Upload CR and ID if asked → Submit; note status (approval usually takes a few days)<input class="note" placeholder="Status"></span></li>
+      <li><input type="checkbox"><span class="t">After approval: Receive → copy the USD and GBP receiving account details for Amazon (steps 3 and 4)</span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>2. Amazon.sa tax form (KSA) <a href="https://affiliate-program.amazon.sa/home/account" target="_blank" rel="noopener">Associates Central</a></h2>
+  <!-- AMAZON SA -->
+  <section id="amzsa">
+    <h2>2. Amazon.sa Associates (doabno-21) <a href="https://affiliate-program.amazon.sa/home/account" target="_blank" rel="noopener">Associates Central</a></h2>
+    <div class="status"><b>Now:</b> account live, Al Rajhi bank added. Tax form incomplete.</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">ZATCA TIN · manager's full name for the signature</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Account → View/Provide Tax Information. Already filled: Business, LLC, Saudi Arabia, Commissions, performed in Saudi Arabia, not VAT registered</span></li>
-      <li><input type="checkbox"><span class="t">Manager types the Saudi TIN (10 digits)</span></li>
-      <li><input type="checkbox"><span class="t">Manager ticks the confirmations and types his full name as the signature, then Submit</span></li>
+      <li><input type="checkbox"><span class="t">Account → View/Provide Tax Information → KSA status "Incomplete"</span></li>
+      <li><input type="checkbox"><span class="t">Answers: Business · legal name · tax residence Saudi Arabia · LLC · organized in Saudi Arabia · services Commissions · performed in Saudi Arabia · VAT registered: No<div class="vals"><button class="copy">DOABNO Company For Information Technology</button></div></span></li>
+      <li><input type="checkbox"><span class="t">Manager types the Saudi TIN</span></li>
+      <li><input type="checkbox"><span class="t">Manager ticks the 5 confirmations, types his full name as the signature → Submit</span></li>
+      <li><input type="checkbox"><span class="t">Optional: update the address with the postal code (Change your contact information)</span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>3. Amazon.com (US) <a href="https://affiliate-program.amazon.com/home/account" target="_blank" rel="noopener">Associates Central</a></h2>
+  <!-- AMAZON US -->
+  <section id="amzus">
+    <h2>3. Amazon.com Associates (doabno-20) <a href="https://affiliate-program.amazon.com/home/account" target="_blank" rel="noopener">Associates Central</a></h2>
+    <div class="status"><b>Now:</b> account live. No payment method (Amazon.com can't pay Saudi banks). Tax not done.</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">ZATCA TIN · manager's name for the signature · Payoneer USD receiving account (after approval)</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Tax interview: W-8BEN-E, business, LLC, Saudi Arabia, not a US person. Manager types the TIN and signs</span></li>
-      <li><input type="checkbox"><span class="t">Payment method: add the Payoneer USD account as the bank account (after Payoneer approval)<span class="warn">If Payoneer is not approved yet, leave this for later.</span></span></li>
+      <li><input type="checkbox"><span class="t">Account → Payment and Tax Information → Tax interview</span></li>
+      <li><input type="checkbox"><span class="t">Answers: Business · not a US person · W-8BEN-E · LLC (entity type: Corporation unless he chose otherwise) · country Saudi Arabia · foreign TIN = the ZATCA TIN · no treaty benefits claimed (Saudi Arabia has no US tax treaty)</span></li>
+      <li><input type="checkbox"><span class="t">Manager signs with his full name, title Manager → Submit</span></li>
+      <li><input type="checkbox"><span class="t">Payment method → Direct deposit → United States bank → enter the Payoneer USD routing and account numbers (manager types)<span class="warn">Only after Payoneer approval; otherwise leave for later.</span></span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>4. Amazon.co.uk (UK) <a href="https://affiliate-program.amazon.co.uk/home/account" target="_blank" rel="noopener">Associates Central</a></h2>
+  <!-- AMAZON UK -->
+  <section id="amzuk">
+    <h2>4. Amazon.co.uk Associates (doabno07-21) <a href="https://affiliate-program.amazon.co.uk/home/account" target="_blank" rel="noopener">Associates Central</a></h2>
+    <div class="status"><b>Now:</b> account live (under Fahad's personal Amazon login). No payment method. Tax not done.</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">ZATCA TIN · manager's name · Payoneer GBP receiving account (after approval)</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Tax interview: W-8BEN-E, same answers as the US. Manager types the TIN and signs</span></li>
-      <li><input type="checkbox"><span class="t">Payment method: add the Payoneer GBP account (after Payoneer approval)</span></li>
+      <li><input type="checkbox"><span class="t">Account → Tax interview: same answers as Amazon.com (W-8BEN-E); manager types TIN and signs</span></li>
+      <li><input type="checkbox"><span class="t">Payment method → Bank account → United Kingdom → Payoneer GBP sort code and account number (manager types)<span class="warn">Only after Payoneer approval.</span></span></li>
+      <li><input type="checkbox"><span class="t">Ask whether the client wants the UK account moved to a company Amazon login later (it is under Fahad's personal login)</span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>5. noon: submit the company for approval <a href="https://affiliates.noon.com/en" target="_blank" rel="noopener">noon Affiliates</a></h2>
+  <!-- NOON -->
+  <section id="noon">
+    <h2>5. noon Affiliates <a href="https://affiliates.noon.com/en" target="_blank" rel="noopener">noon Affiliates</a></h2>
+    <div class="status"><b>Now:</b> account set to Company, legal entity created, CR uploaded (draft, "Not submitted").</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">Manager's national ID · VAT status (or VAT certificate) · IBAN letter <b>Iban Doabno1.pdf</b> (in client-documents)</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Payments → legal entity (CR already uploaded as a draft)</span></li>
+      <li><input type="checkbox"><span class="t">Payments → Continue on noon Finance → the entity's Legal Documents</span></li>
       <li><input type="checkbox"><span class="t">Upload the manager's national ID</span></li>
-      <li><input type="checkbox"><span class="t">Tax: choose "Non VAT Registered" (or upload the VAT certificate if registered)</span></li>
-      <li><input type="checkbox"><span class="t">Submit for Approval</span></li>
-      <li><input type="checkbox"><span class="t">noon Finance: add bank account. Upload the IBAN letter "Iban Doabno1.pdf"; he types the IBAN<div class="vals"><button class="copy">DOABNO Company For Information Technology</button><button class="copy">Al Rajhi Bank</button><button class="copy">RJHISARI</button></div></span></li>
+      <li><input type="checkbox"><span class="t">Tax details: choose "Non VAT Registered" (or upload the VAT certificate)</span></li>
+      <li><input type="checkbox"><span class="t">Click Submit for Approval</span></li>
+      <li><input type="checkbox"><span class="t">Add bank account: holder, bank, SWIFT; upload the IBAN letter; manager types the IBAN<div class="vals"><button class="copy">DOABNO Company For Information Technology</button><button class="copy">Al Rajhi Bank</button><button class="copy">RJHISARI</button></div></span></li>
+      <li><input type="checkbox"><span class="t">Ask noon (support) to add Kuwait, Qatar, Bahrain and Oman to the account</span></li>
     </ul>
   </section>
 
-  <section>
+  <!-- AWIN -->
+  <section id="awin">
     <h2>6. Awin (including ShareASale) <a href="https://ui.awin.com/" target="_blank" rel="noopener">Awin</a></h2>
+    <div class="status"><b>Now:</b> signup paused at the last step; postal code missing. Contact person: Mishari Al-Sharif.</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">Postal code and building no. · manager's approval of the terms · a card for the small refundable deposit if Awin asks</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Open the paused signup (last step); enter the postal code and building number</span></li>
-      <li><input type="checkbox"><span class="t">Manager reads and accepts the terms, then Submit. If a small refundable deposit is asked, he pays it</span></li>
+      <li><input type="checkbox"><span class="t">Open the signup (log in with doabno@gmail.com) → last step → enter postal code and building no.</span></li>
+      <li><input type="checkbox"><span class="t">Manager reads and accepts the publisher terms → Submit</span></li>
+      <li><input type="checkbox"><span class="t">If a deposit is requested, the manager pays it himself (refunded with the first payout)</span></li>
       <li><input type="checkbox"><span class="t">Note the Awin publisher ID<input class="note" placeholder="Awin publisher ID"></span></li>
+      <li><input type="checkbox"><span class="t">Payment details: Al Rajhi (USD or GBP); manager types the IBAN<div class="vals"><button class="copy">Al Rajhi Bank</button><button class="copy">RJHISARI</button></div></span></li>
+      <li><input type="checkbox"><span class="t">After approval: apply to Currys, Very, AO, Boots, Lookfantastic, JD Sports (UK)</span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>7. CJ Affiliate <a href="https://members.cj.com/" target="_blank" rel="noopener">CJ (publisher 8143343)</a></h2>
+  <!-- CJ -->
+  <section id="cj">
+    <h2>7. CJ Affiliate (publisher 8143343) <a href="https://members.cj.com/" target="_blank" rel="noopener">CJ Account Manager</a></h2>
+    <div class="status"><b>Now:</b> 3 of 8 onboarding steps done (user, profile, website). Company form waits for the postal code.</div>
+    <h3>Documents</h3>
+    <ul><li><span class="t">Postal code · ZATCA TIN · manager's name for the signature · Payoneer USD account or bank details</span></li></ul>
+    <h3>Steps</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Company info: add the postal code and save</span></li>
-      <li><input type="checkbox"><span class="t">Tax form: W-8BEN-E. Manager types the TIN and signs</span></li>
-      <li><input type="checkbox"><span class="t">Payment method: Payoneer USD account (after approval) or bank transfer if Saudi banks are offered</span></li>
-      <li><input type="checkbox"><span class="t">Finish the remaining onboarding steps (8 in total)</span></li>
+      <li><input type="checkbox"><span class="t">Account → Company info: add the postal code → Save</span></li>
+      <li><input type="checkbox"><span class="t">Tax info: W-8BEN-E, same answers as Amazon.com; manager types TIN and signs</span></li>
+      <li><input type="checkbox"><span class="t">Payment: direct deposit (Payoneer USD, after approval) or the offered method for Saudi Arabia</span></li>
+      <li><input type="checkbox"><span class="t">Finish the remaining onboarding steps until 8 of 8</span></li>
+      <li><input type="checkbox"><span class="t">After approval: apply to Argos (UK) and US advertisers</span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>8. Before ending the meeting</h2>
+  <!-- DIRECT DEALS -->
+  <section id="direct">
+    <h2>8. Direct store deals (pay-per-click or commission), by bulk email</h2>
+    <div class="status"><b>Who:</b> stores not on Amazon, noon, Awin or CJ. No signup account: each store agrees by email or contract. No new documents from the client; the company details are in the email.</div>
+    <h3>Process</h3>
     <ul>
-      <li><input type="checkbox"><span class="t">Confirm where approval emails will arrive (company email) and who forwards codes later</span></li>
-      <li><input type="checkbox"><span class="t">Agree to send the Payoneer USD/GBP details as soon as Payoneer approves</span></li>
-      <li><input type="checkbox"><span class="t">Recap what was done and what is pending<input class="note" placeholder="Pending items"></span></li>
+      <li><span class="n">1</span><span class="t">Client approves the email text below and which email it is sent from (company email, signed by the manager).<span class="ar">العميل يوافق على نص الإيميل والإيميل الذي يُرسل منه</span></span></li>
+      <li><span class="n">2</span><span class="t">We collect each store's partnerships / marketing contact (contact form or partnerships page on its website; no guessed addresses).</span></li>
+      <li><span class="n">3</span><span class="t">Send one personalised email per store in one batch (mail merge from the company Gmail: same text, store name filled in), not a visible group email.</span></li>
+      <li><span class="n">4</span><span class="t">Track replies in the Sheet: interested → agree price per click or commission → contract or link/feed → we connect it on the site.</span></li>
+      <li><span class="n">5</span><span class="t">Follow up once after 7 days with stores that did not reply.</span></li>
+    </ul>
+    <h3>Stores to email</h3>
+    <table>
+      <tr><th>Country</th><th>Stores</th></tr>
+      <tr><td>Saudi Arabia</td><td>eXtra, Nahdi, Saco (prices already live), Jarir, Sharaf DG, Ounass, Centrepoint/Max, Mumzworld, Sephora, Xcite, Carrefour, Namshi</td></tr>
+      <tr><td>UAE</td><td>Sharaf DG, Jumbo, Ounass, Centrepoint/Max, Sephora, Boots, Mumzworld, FirstCry, Carrefour, Namshi</td></tr>
+      <tr><td>Kuwait</td><td>Xcite, Best Al-Yousifi, Eureka, Blink, Lulu, Ourshopee, Ounass, Centrepoint/Max, Sephora, Boots, Jarir, Namshi</td></tr>
+      <tr><td>Qatar</td><td>Jumbo, Fnac, Lulu, Centrepoint/Max, Sephora, Jarir, Virgin, Carrefour, Namshi, Ounass</td></tr>
+      <tr><td>Bahrain</td><td>Sharaf DG, Lulu, Ourshopee, Ounass, Centrepoint/Max, Sephora, Boots, Jarir, Virgin, Namshi</td></tr>
+      <tr><td>Oman</td><td>Sharaf DG, Lulu, Ourshopee, Ounass, Centrepoint/Max, Sephora, Namshi</td></tr>
+      <tr><td>US</td><td>Walmart, Target, Home Depot, Ulta, Nordstrom, Sephora, B&amp;H, Best Buy, Macy's (most run programs on Impact or Rakuten; ask for a direct link)</td></tr>
+      <tr><td>UK</td><td>John Lewis, ASOS</td></tr>
+    </table>
+    <h3>Email template (Arabic)</h3>
+    <pre dir="rtl" id="tplAr">الموضوع: شراكة مع منصة دوابنو لمقارنة الأسعار
+
+فريق التسويق والشراكات في {اسم المتجر} المحترم،
+
+نحن شركة دوابنو لتقنية المعلومات (سجل تجاري 7055569433)، ونشغّل موقع وتطبيق دوابنو (doabno.com) لمقارنة الأسعار باللغتين العربية والإنجليزية. يقارن المتسوق السعر الإجمالي للمنتج شاملًا التوصيل بين المتاجر، ثم ينتقل إلى صفحة المنتج في متجركم ليشتري منكم مباشرة.
+
+نرغب في عرض منتجات {اسم المتجر} وتوجيه المتسوقين إليكم، ونقترح أحد الخيارين:
+1- الدفع مقابل النقرة: تدفعون مبلغًا متفقًا عليه عن كل زيارة فريدة نرسلها إلى موقعكم.
+2- عمولة على المبيعات: نسبة متفق عليها من كل عملية شراء تتم عبر رابطنا.
+
+ولعرض أسعاركم بدقة نحتاج ملف منتجات (CSV أو XML أو بصيغة Google Merchant) فيه: الاسم، العلامة التجارية، الباركود، السعر، تكلفة التوصيل، حالة التوفر، رابط المنتج ورابط الصورة.
+
+يسعدنا ترتيب اجتماع قصير لمناقشة التفاصيل.
+
+مع خالص التحية،
+مشاري الشريف، مدير الشركة
+شركة دوابنو لتقنية المعلومات · doabno.com · {جوال الشركة} · {إيميل الشركة}</pre>
+    <div class="tplbar"><button class="copy" data-copy="tplAr">Copy Arabic email</button></div>
+    <h3>Email template (English)</h3>
+    <pre id="tplEn">Subject: Partnership with DOABNO price comparison
+
+Dear {Store} marketing and partnerships team,
+
+We are DOABNO Company For Information Technology (CR 7055569433), the operator of DOABNO (doabno.com), an Arabic and English price-comparison website and app. Shoppers compare the total price of a product, including delivery, across stores, then go to the product page on your website to buy directly from you.
+
+We would like to list {Store} products and send shoppers to you, under one of these models:
+1- Pay per click: you pay an agreed amount for each unique visit we send to your website.
+2- Commission: an agreed percentage of each purchase made through our link.
+
+To show your prices accurately we need a product feed (CSV, XML or Google Merchant format) with name, brand, barcode, price, delivery cost, stock status, product link and image link.
+
+We would be glad to arrange a short call to discuss the details.
+
+Kind regards,
+Mishari Al-Sharif, Manager
+DOABNO Company For Information Technology · doabno.com · {company mobile} · {company email}</pre>
+    <div class="tplbar"><button class="copy" data-copy="tplEn">Copy English email</button></div>
+    <ul>
+      <li><input type="checkbox"><span class="t">Client approved the email text and the sending address<input class="note" placeholder="Sending email address"></span></li>
+      <li><input type="checkbox"><span class="t">Client OK to send to all stores above in one batch (we prepare the merge, he confirms before sending)</span></li>
+    </ul>
+  </section>
+
+  <!-- END -->
+  <section id="end">
+    <h2>9. Before ending the meeting</h2>
+    <ul>
+      <li><input type="checkbox"><span class="t">Who receives approval emails and codes from now on (company email / mobile), and who forwards them to us</span></li>
+      <li><input type="checkbox"><span class="t">Send us the Payoneer USD/GBP details as soon as Payoneer approves</span></li>
+      <li><input type="checkbox"><span class="t">Recap: done today and still pending<input class="note" placeholder="Pending items"></span></li>
     </ul>
   </section>
 </main>
 <script>
 (function () {
-  var KEY = 'doabno-meeting-checklist-v1';
+  var KEY = 'doabno-meeting-checklist-v2';
   var boxes = [].slice.call(document.querySelectorAll('input[type=checkbox]'));
   var notes = [].slice.call(document.querySelectorAll('input.note'));
   var state = {};
@@ -153,10 +300,9 @@
   notes.forEach(function (n, i) { n.value = state['n' + i] || ''; n.addEventListener('input', function () { state['n' + i] = n.value; save(); }); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button.copy'); if (!b) return;
-    var txt = b.textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () {
-      b.classList.add('ok'); setTimeout(function () { b.classList.remove('ok'); }, 900);
-    }, function () {});
+    var src = b.dataset.copy ? document.getElementById(b.dataset.copy).textContent : b.textContent;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(src).then(function () { b.classList.add('ok'); setTimeout(function () { b.classList.remove('ok'); }, 900); }, function () {});
   });
   document.getElementById('reset').addEventListener('click', function () { if (confirm('Clear all ticks and notes?')) { state = {}; save(); notes.forEach(function (n) { n.value = ''; }); paint(); } });
   paint();
